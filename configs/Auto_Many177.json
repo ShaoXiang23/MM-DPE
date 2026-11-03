@@ -1,0 +1,49 @@
+{
+  "name": "Auto_Many177",
+  "dataset": "MSDWild",
+  "recordings": 177,
+  "visual_input": "S3FD_IoU_ArcFace",
+  "models": {
+    "ASD": {
+      "path": "checkpoints/task/auto/ASD3000.pt",
+      "sha256": "90faf79ee830ea3bf82a6b245dea5ce492fb7431b08897edfbeebcffaa2f3ee6",
+      "bytes": 2641563
+    },
+    "Relation": {
+      "path": "checkpoints/task/auto/Relation4000.pt",
+      "sha256": "33880bf26fd26ec177cd01e717d834a8c09c8dbcf88896ce23578d5e21db9d7f",
+      "bytes": 5597221
+    },
+    "Activity": {
+      "path": "checkpoints/task/auto/Many_Activity_adapt1000.pt",
+      "sha256": "cb0996a1d54678519bcce7a250b8cc4176e008468270d248fdccf25239644f8d",
+      "bytes": 5562827
+    },
+    "Editor": {
+      "path": "checkpoints/task/auto/Many_Editor_balance1000.pt",
+      "sha256": "4e0d617ad15b4552080617c0f4107ae52c895e5867a98b3a2ad9cad055cec2d9",
+      "bytes": 14695627
+    },
+    "Coarse": {
+      "path": "checkpoints/task/auto/Coarse2000.pt",
+      "sha256": "e2f68dd1dd93696098226a1d562f4b820c0376a3d9127b7cb5fffdb9589479d2",
+      "bytes": 8399663
+    }
+  },
+  "metrics": {
+    "primary": {
+      "DER": 28.177209103892835,
+      "ES": 7.257258133058689,
+      "MS": 12.518425517164374,
+      "FA": 8.401525453669771
+    },
+    "dpe": {
+      "DER": 21.91589756537361,
+      "ES": 7.4785622388763615,
+      "MS": 10.299478710976233,
+      "FA": 4.137856615521014
+    }
+  },
+  "decoder": "msdwild_capacity3",
+  "status": "frozen_research_result; feature-package inference supported"
+}

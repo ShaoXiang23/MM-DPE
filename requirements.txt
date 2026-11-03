@@ -1,0 +1,3 @@
+# CPU demo and data manifest tools. Neural inference additionally needs PyTorch.
+numpy==1.26.4
+

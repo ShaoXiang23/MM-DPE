@@ -1,0 +1,4 @@
+-r requirements.txt
+# Install the matching CPU/CUDA wheel using the official PyTorch index first.
+torch==2.7.1
+

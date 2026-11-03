@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "python": "3.10.21",
+  "torch": "2.7.1+cu128",
+  "numpy": "1.26.4",
+  "unit_tests": 8,
+  "skipped": 0,
+  "original_editor_equivalence": [
+    {
+      "checkpoint": "Few_Editor6000.pt",
+      "sha256": "c96a069a1fa908fe04405105221e2276a4df536ed7652bf54ad6e463380785a5",
+      "parameters": 1215299,
+      "state_keys": 91,
+      "margin_exact": true,
+      "logits_exact": true,
+      "max_abs_difference": 0
+    },
+    {
+      "checkpoint": "Many_Editor_adapt3000.pt",
+      "sha256": "689094ded00ede36b28ed2b3fc03e94469558160f103c714fadd4bdd13987466",
+      "parameters": 1215299,
+      "state_keys": 91,
+      "margin_exact": true,
+      "logits_exact": true,
+      "max_abs_difference": 0
+    },
+    {
+      "checkpoint": "Few_Editor12000.pt",
+      "sha256": "e687e8c25a79ce37cd946da1a502ef40a90814f64cadf333ac0df7f6daf8f1df",
+      "parameters": 1215299,
+      "state_keys": 91,
+      "margin_exact": true,
+      "logits_exact": true,
+      "max_abs_difference": 0
+    },
+    {
+      "checkpoint": "Many_Editor_balance1000.pt",
+      "sha256": "4e0d617ad15b4552080617c0f4107ae52c895e5867a98b3a2ad9cad055cec2d9",
+      "parameters": 1215299,
+      "state_keys": 91,
+      "margin_exact": true,
+      "logits_exact": true,
+      "max_abs_difference": 0
+    }
+  ],
+  "synthetic_full_inference": {
+    "schema": "msdwild_editor_v1",
+    "checkpoint_sha256": "c96a069a1fa908fe04405105221e2276a4df536ed7652bf54ad6e463380785a5",
+    "package_sha256": "51bacacf0a76447b58a67e5a82e67bc0adef1aca816d2a9ad7cf75049241c494",
+    "metadata_sha256": "6ec8f574778f9e0c7c2b9dfbb727b235b871c87236429ec19e918901866245db",
+    "prediction_sha256": "0e3e6ae55198f95c786b9b9bdecfc71b03d2ae62b8ffb470c5761daf767c5763",
+    "windows": 3,
+    "candidates": 3,
+    "decoder": "original physical-view capacity3 unit-DER Bayes risk",
+    "reference_reads": 0,
+    "training": false
+  },
+  "cli_byte_equivalent": true,
+  "real_dataset_inference": false,
+  "training_updates": 0,
+  "gpu_used": false,
+  "scope": "Synthetic component and CLI validation only; no dataset benchmark rerun."
+}
