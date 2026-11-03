@@ -2,7 +2,7 @@
 
 [Back to README](../README.md) · [Tensor schema](INPUT_SCHEMA.md)
 
-This guide records the actual preparation contract. **Steps 1–5 require separately held data, frozen frontend code, and weights.** The repository provides the manifest checker, feature-package validator, Editor forward, and decoder; it does not pretend that those tools replace the raw-media feature builder.
+This guide records the **MSDWild feature-package preparation contract** used by the included CLI. **Steps 1–5 require separately held data, frozen frontend code, and weights.** The repository provides the manifest checker, feature-package validator, Editor forward, and decoder. The separate AVD/AMI preparation notes below describe the historical systems behind the expanded result table; they are not additional CLI presets.
 
 ![Data preparation stages](../assets/data-pipeline.svg)
 
@@ -106,6 +106,28 @@ mm-dpe infer --features /local/editor/clip.npz --metadata /local/editor/clip.jso
 ```
 
 The package contains no `truth`, `fraction`, `reference_cost`, `reliable`, label RTTM, or GT speaker mapping fields. Unknown fields are rejected. Commit all predictions and their hashes before an independent scoring process reads references. See [EVALUATION.md](EVALUATION.md).
+
+## AVD and AMI: preparation behind the reported results
+
+### AVA-AVD
+
+1. Preserve the archived Train243 / Val54 / Test54 recording lists and synchronized media. Recreating a random split does not reproduce the frozen experiment.
+2. Retain the declared audible-face association assistance. The Ref-VAD experiment also uses the original LAB temporal speech support. The system-VAD result replaces temporal speech support only; it does not establish an annotation-free visual pipeline.
+3. Reuse the matched frozen OE2 audio, Face IR_50, Lip LRW and Lip TCN representations. Preserve continuous Lip timing, observation quality, missingness, and the original candidate-binding rules.
+4. Run the matched multimodal relationship Primary with its actual audio fallback and AHC (average linkage, threshold 0.5). Candidate identities are predicted; reference identities are not inserted into the candidate bank.
+5. Build the three-window, speaker-aligned evidence and structural prompt with the archived builder. Use the original single Editor and joint MAP inference, with the explicit count log-prior zeroed. The MSDWild physical-view decoder is not a drop-in replacement.
+6. Commit all hypotheses, then score independently under 0.25 s collar, overlap included, and full-audio UEM. Some historical AVD input caches were absent at the last freeze audit; recovering them is required for raw-media replay.
+
+### AMI SDM / Array01
+
+1. Preserve Train134 / Dev18 / Test16 and the selected Array01 waveform provenance. The frozen system-VAD replay verified the selected output of the original joint-channel WPE frontend; it is not a four-output inference ensemble.
+2. Use the original RetinaFace + DeepSORT tracks and the matched Closeup for Face/Lip. Face is sampled sparsely; Lip retains continuous timing. This route uses no FAN.
+3. Preserve the declared annotation-assisted visual association, including verified meeting/seat mappings and visual validity/veto masks. Missing, unreliable, or switched-seat intervals remain masked; audio and the meeting timeline are retained.
+4. Apply the matched multimodal Primary and actual audio fallback. Keep SC top20, the 2–4 eigengap search, fixed spectral seed, and the selected reliable-anchor expansion rule. These constraints do not mean the system is given a fixed four-speaker answer.
+5. Build fresh candidate-bound evidence for that Primary. Use the final unified Editor and the four fixed count-calibration scalars in [EVALUATION.md](EVALUATION.md); calibration changes the decoder prior while the neural count input remains the original prediction.
+6. Keep Ref-VAD and predicted-temporal-VAD inputs separate. The latter uses the frozen temporal VAD and preserves the existing visual association and veto masks. Score saved predictions independently with the same 0.25 s, overlap, full-audio protocol.
+
+Both routes need their original external frontend and evidence builders. The stable package's pinned dependencies cover its released inference code, not every historical dataset-preparation dependency. [INSTALL.md](INSTALL.md) and [RELEASE_SCOPE.md](RELEASE_SCOPE.md) define that boundary.
 
 ## MISP is a separate adapter
 

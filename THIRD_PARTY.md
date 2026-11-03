@@ -1,6 +1,6 @@
 # Upstream resources and attribution
 
-No third-party model source, dataset media, or checkpoint is vendored in this repository. The following projects describe resources used by the broader research pipeline or its documentation.
+No third-party model source or checkpoint is vendored in the inference package. The owner-approved manuscript Figure 2 includes its original illustrative video frame; no standalone dataset footage is added by this documentation update. The following projects describe resources used by the broader research pipeline or its documentation.
 
 | Resource | Role | Distribution in this repository |
 |---|---|---|

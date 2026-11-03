@@ -1,0 +1,29 @@
+{
+  "method.png": {
+    "sha256": "65f92b84692485db809b23e2887421b9e7e14720c3541ad966622f1a2de07f8b",
+    "bytes": 539853,
+    "description": "Manuscript Figure 2, rendered without content changes",
+    "source_filename": "Figure 2.pdf",
+    "contains_manuscript_example_frame": true,
+    "source_pdf_sha256": "a9153e9d9b23d3af879349a2743ca199fbb88ecaa71f944e350897ceb1794c7c",
+    "render_width_pixels": 2600
+  },
+  "results-ref-vad.png": {
+    "sha256": "35d44a90fb6c8a7a382b2ba345d9bb989030001e1adf826bbe0072fcf6448b0e",
+    "bytes": 356634,
+    "description": "Existing author-rendered error-decomposition figure, with Ref-VAD; 3600 x 1800",
+    "source_filename": "MM_DPE_Test_With_RefVAD_v2_large_text.pdf",
+    "contains_manuscript_example_frame": false,
+    "source_pdf_sha256": "de9446a88a1e35449c66ae6cbd76ee27e175e42bda2fd1492a7034d8cf4d6b6f",
+    "render_width_pixels": 3600
+  },
+  "results-system-vad.png": {
+    "sha256": "eee62b1916ef3b3bc9f90da105345217942226e6f1e9b53dca37961cd7f11742",
+    "bytes": 538412,
+    "description": "Existing author-rendered error-decomposition figure, without Ref-VAD; 2026-10-30 update; 3600 x 1800",
+    "source_filename": "MM_DPE_Test_Without_RefVAD_v2_large_text.pdf",
+    "contains_manuscript_example_frame": false,
+    "source_pdf_sha256": "110f8c07696f642a01e680baea5574042aa8a5c791ab510169d87b372690a7be",
+    "render_width_pixels": 3600
+  }
+}

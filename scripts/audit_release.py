@@ -14,7 +14,13 @@ ALLOWED_ROOT={'README.md','README.zh-CN.md','LICENSE','THIRD_PARTY.md','CHANGELO
               '.gitignore','.gitattributes','RELEASE_MANIFEST.json'}
 ALLOWED_DIRS={'src','tests','docs','configs','scripts','examples','assets'}
 ALLOWED_EXT={'.py','.md','.json','.svg','.gif','.png'}
-ASSETS={'overview.svg','data-pipeline.svg','actions.gif','actions.png'}
+ASSETS={'overview.svg','data-pipeline.svg','actions.gif','actions.png',
+        'method.png','results-ref-vad.png','results-system-vad.png'}
+APPROVED_AUTHOR_FIGURES={
+    'method.png':'65f92b84692485db809b23e2887421b9e7e14720c3541ad966622f1a2de07f8b',
+    'results-ref-vad.png':'35d44a90fb6c8a7a382b2ba345d9bb989030001e1adf826bbe0072fcf6448b0e',
+    'results-system-vad.png':'eee62b1916ef3b3bc9f90da105345217942226e6f1e9b53dca37961cd7f11742',
+}
 EXCLUDED_DIRS={'.git','__pycache__','.pytest_cache','.venv','outputs','build','dist'}
 FORBIDDEN_EXT={'.pt','.pth','.onnx','.safetensors','.npz','.npy','.wav','.flac','.mp4','.mp3',
                '.rttm','.uem','.htk','.tar','.gz','.zip','.7z','.key','.pem','.h5','.hdf5'}
@@ -46,6 +52,9 @@ def audit(check_git=False):
         if rel.parts[0]=='assets' and (len(rel.parts)!=2 or path.name not in ASSETS):issues.append(name+': unapproved asset')
         if path.stat().st_size>2*1024*1024:issues.append(name+': unexpected large file')
         data=path.read_bytes()
+        if rel.parts[0]=='assets' and path.name in APPROVED_AUTHOR_FIGURES:
+            if hashlib.sha256(data).hexdigest()!=APPROVED_AUTHOR_FIGURES[path.name]:
+                issues.append(name+': approved manuscript figure bytes changed')
         if path.suffix not in {'.gif','.png'}:
             text=data.decode('utf-8')
             # Do not match the scanner's own detection patterns.
@@ -79,7 +88,8 @@ def audit(check_git=False):
             if actual!=blob:issues.append(name+': Git index differs from audited working bytes')
     if issues:raise RuntimeError('\n'.join(issues))
     return {'passed':True,'file_count':len(files),'payload_bytes':sum(p['bytes'] for p in manifest),
-            'training_code':False,'datasets':False,'checkpoints':False,'real_media':False,'files':manifest}
+            'training_code':False,'datasets':False,'checkpoints':False,
+            'standalone_dataset_media':False,'manuscript_figure_with_example_frame':True,'files':manifest}
 
 
 if __name__=='__main__':

@@ -1,0 +1,48 @@
+{
+  "kind": "Aggregate-only extracts from existing frozen research records",
+  "new_training": false,
+  "new_inference": false,
+  "new_dataset_scoring": false,
+  "original_chart_values_match_frozen_metrics": true,
+  "sources": {
+    "AVD_ref_result": {
+      "filename": "verified_results.json",
+      "sha256": "da8daf1e5020c3185d4023350fbacfa0161ac95597ffb431c24c4e28713a899a"
+    },
+    "AMI_ref_primary": {
+      "filename": "report.json",
+      "sha256": "203e7a18105d163cd6ca622d499add346aa14fc098e11522ca9fa4f3fc8f4bda"
+    },
+    "AMI_ref_editor": {
+      "filename": "complete.json",
+      "sha256": "635ebf56966264339ed21183d2273b83118771d0b336f1fe0a3cb462fe1d3cbd"
+    },
+    "AMI_primary_lock": {
+      "filename": "ami_primary_selection_lock.json",
+      "sha256": "7a7e9e1795ae73314936d924cf4c3c32105486b88d535842aeb010da0dbbb75c"
+    },
+    "AMI_final_binding": {
+      "filename": "binding.json",
+      "sha256": "83c1ce33f3d7a644181f62a9f676aeac4a04c99de0e02180966d5792e497bffc"
+    },
+    "AMI_system_VAD": {
+      "filename": "HANDOFF.json",
+      "sha256": "8e5f167a4c3ec5c086f60f673bd9f481dd3b0c1dcabf87d000a1a67da2aea261"
+    },
+    "AVD_system_VAD": {
+      "filename": "results.json",
+      "sha256": "ee91e2299f0648826c5d3b081c106195adb9bdafc77aeed9358bfd8b740de331"
+    },
+    "author_plot_data": {
+      "filename": "error_decomposition_data_20261030.json",
+      "sha256": "e5cd06dc0c6f6d07749bc61f93db8ef2c65e7d95cf64f710af17602ba7b113c9"
+    }
+  },
+  "AMI_primary_checkpoint_sha256": "677268ddf2b3e5426cf45befb5ef18ccf470554cf0ba405f55e05f744312f734",
+  "AMI_editor_checkpoint_sha256": "2055f8c9554e3df7fccf091cb7005159e17e0379968eb5cdd32a25a3cfca2e3c",
+  "notes": [
+    "Recording-level labels, hypotheses, media and features are excluded from these result extracts.",
+    "AMI and AVD system-VAD rows replace temporal VAD only; annotation-assisted visual conditions remain.",
+    "MSDWild original four result pairs are retained at full precision."
+  ]
+}

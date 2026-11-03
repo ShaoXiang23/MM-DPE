@@ -1,4 +1,133 @@
 {
+  "AVD_Test54_RefVAD": {
+    "dataset": "AVA-AVD",
+    "recordings": 54,
+    "split": "Test",
+    "temporal_support": "reference_VAD",
+    "visual_input": "annotation_assisted",
+    "metrics": {
+      "primary": {
+        "DER": 19.457534419012237,
+        "ES": 16.536295899413048,
+        "MS": 2.920714024042876,
+        "FA": 0.0005244955563122637
+      },
+      "dpe": {
+        "DER": 16.979313088342803,
+        "ES": 14.223593262572157,
+        "MS": 2.616042624543487,
+        "FA": 0.1396772012271582
+      }
+    },
+    "source_ids": [
+      "AVD_ref_result"
+    ],
+    "inference_preset_in_this_package": false,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 2.4782213306694345
+  },
+  "AMI_Test16_RefVAD": {
+    "dataset": "AMI SDM / Array01",
+    "recordings": 16,
+    "split": "Test",
+    "temporal_support": "reference_VAD",
+    "visual_input": "annotation_assisted",
+    "metrics": {
+      "primary": {
+        "DER": 14.252733194848865,
+        "ES": 4.707178310969125,
+        "MS": 9.545542187683301,
+        "FA": 1.2696196439614097e-05
+      },
+      "dpe": {
+        "DER": 9.993595192102763,
+        "ES": 4.776245619600625,
+        "MS": 4.345671045613033,
+        "FA": 0.8716785268891051
+      }
+    },
+    "source_ids": [
+      "AMI_ref_primary",
+      "AMI_ref_editor"
+    ],
+    "inference_preset_in_this_package": false,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 4.259138002746102
+  },
+  "AVD_Test54_SystemVAD": {
+    "dataset": "AVA-AVD",
+    "recordings": 54,
+    "split": "Test",
+    "temporal_support": "predicted_temporal_VAD",
+    "visual_input": "annotation_assisted",
+    "metrics": {
+      "primary": {
+        "DER": 34.359139052648054,
+        "ES": 13.414962325080731,
+        "MS": 18.008776827947703,
+        "FA": 2.9353998996196196
+      },
+      "dpe": {
+        "DER": 32.6731884326943,
+        "ES": 11.720034761951641,
+        "MS": 17.79389503310777,
+        "FA": 3.1592586376348963
+      }
+    },
+    "source_ids": [
+      "AVD_system_VAD"
+    ],
+    "inference_preset_in_this_package": false,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 1.6859506199537506
+  },
+  "AMI_Test16_SystemVAD": {
+    "dataset": "AMI SDM / Array01",
+    "recordings": 16,
+    "split": "Test",
+    "temporal_support": "predicted_temporal_VAD",
+    "visual_input": "annotation_assisted",
+    "metrics": {
+      "primary": {
+        "DER": 19.632970735605774,
+        "ES": 4.938100963878305,
+        "MS": 13.207252202832404,
+        "FA": 1.4876175688950637
+      },
+      "dpe": {
+        "DER": 15.80123748980284,
+        "ES": 5.161384738596318,
+        "MS": 8.246166891332916,
+        "FA": 2.3936858598736035
+      }
+    },
+    "source_ids": [
+      "AMI_system_VAD"
+    ],
+    "inference_preset_in_this_package": false,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 3.8317332458029334
+  },
   "GT_Few490": {
     "metrics": {
       "primary": {
@@ -15,7 +144,18 @@
       }
     },
     "recordings": 490,
-    "visual_input": "official_GT_bbox_tracks"
+    "visual_input": "official_GT_bbox_tracks",
+    "dataset": "MSDWild",
+    "split": "Few490",
+    "temporal_support": "no_reference_VAD",
+    "inference_preset_in_this_package": true,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 3.493000781797777
   },
   "GT_Many177": {
     "metrics": {
@@ -33,7 +173,18 @@
       }
     },
     "recordings": 177,
-    "visual_input": "official_GT_bbox_tracks"
+    "visual_input": "official_GT_bbox_tracks",
+    "dataset": "MSDWild",
+    "split": "Many177",
+    "temporal_support": "no_reference_VAD",
+    "inference_preset_in_this_package": true,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 5.961441194165161
   },
   "Auto_Few490": {
     "metrics": {
@@ -51,7 +202,18 @@
       }
     },
     "recordings": 490,
-    "visual_input": "S3FD_IoU_ArcFace"
+    "visual_input": "S3FD_IoU_ArcFace",
+    "dataset": "MSDWild",
+    "split": "Few490",
+    "temporal_support": "no_reference_VAD",
+    "inference_preset_in_this_package": true,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 2.597857601206563
   },
   "Auto_Many177": {
     "metrics": {
@@ -69,6 +231,17 @@
       }
     },
     "recordings": 177,
-    "visual_input": "S3FD_IoU_ArcFace"
+    "visual_input": "S3FD_IoU_ArcFace",
+    "dataset": "MSDWild",
+    "split": "Many177",
+    "temporal_support": "no_reference_VAD",
+    "inference_preset_in_this_package": true,
+    "protocol": {
+      "collar_seconds": 0.25,
+      "overlap_included": true,
+      "uem": "full_audio",
+      "aggregation": "pooled_reference_speaker_time"
+    },
+    "DER_reduction_pp": 6.261311538519227
   }
 }

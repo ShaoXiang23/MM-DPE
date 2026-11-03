@@ -2,9 +2,15 @@
 
 [Back to README](../README.md)
 
-![Architecture](../assets/overview.svg)
+![Original manuscript Figure 2](../assets/method.png)
 
-The drawing is an original vector overview using the manuscript Figure 2's purple, blue, green and gold palette. It contains no dataset frame. The frozen implementation is described below; the figure does not imply every raw-media stage is distributed in this release.
+This is the author's actual manuscript Figure 2, rendered from the local paper PDF without content changes. It includes the illustrative video frame already embedded in that figure. Source and asset hashes are recorded in [figure_provenance.json](figure_provenance.json). The figure describes the overall method; the component-level implementation below describes the released MSDWild inference route.
+
+The dynamic prompt is a continuous structural representation. The example phrases in the figure illustrate its overlap and speaker-composition semantics; they are not text strings supplied to a language model.
+
+## Dataset-specific frozen variants
+
+The reported results belong to distinct matched systems. AVA-AVD retains its original AHC and joint MAP decoder, with zero explicit count log-prior. AMI uses the final single unified Editor, reliable-anchor SC route, four fixed Train-fitted count-calibration scalars, and unit-DER risk decoding. MSDWild uses the four configurations shipped under `configs/` and the physical-view decoder below. A shared architectural diagram does not make these checkpoints or preprocessing routes interchangeable. See [EVALUATION.md](EVALUATION.md).
 
 ## From multimodal observations to a draft
 
