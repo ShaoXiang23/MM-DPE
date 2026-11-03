@@ -1,0 +1,421 @@
+{
+  "version": 2,
+  "palette": {
+    "primary": "#8463C6",
+    "Keep": "#A56BB7",
+    "Add": "#229C73",
+    "Remove": "#FF0000",
+    "speakers": [
+      "#3F83D8",
+      "#EEB64D",
+      "#27B79D",
+      "#68788A"
+    ]
+  },
+  "palette_source": "Figure 2.pptx / original shape colors",
+  "selection": "Existing verified SD_demo examples, selected for visible subjects, edit clarity and longer verified cores; qualitative only",
+  "examples": [
+    {
+      "kind": "Keep",
+      "case": "few_01137",
+      "sid": "01137",
+      "split": "Test Few",
+      "duration": 87.5624375,
+      "operation": {
+        "start": 65402,
+        "end": 66791,
+        "primary": [
+          "mm_1",
+          "mm_2"
+        ],
+        "dpe": [
+          "mm_1",
+          "mm_2"
+        ],
+        "ground_truth": [
+          "mm_1",
+          "mm_2"
+        ],
+        "kind": "Keep",
+        "label": "正确保留重叠语音",
+        "added": [],
+        "removed": [],
+        "corrected_person_ms": 0,
+        "preserved_person_ms": 2778,
+        "ranking_ms": 2778,
+        "id": "retention_1",
+        "window_start": 63847,
+        "window_end": 68347,
+        "collar_ms": 250,
+        "verified": "Primary and DPE both equal nonempty GT"
+      },
+      "focus_speakers": [
+        "mm_1",
+        "mm_2"
+      ],
+      "headline": "Preserve S2 + S3",
+      "selection_reason": "Two correctly detected overlapping speakers are retained.",
+      "source_sha256": {
+        "video.mp4": "299fbe5e934ac6fc4106beddda0239f907d31406f5bf02b75b0715d1b2b0fa0c",
+        "audio.wav": "4fa05a3252b6a74fa61ae3caf7b661f7046420e2e712462ad294dd4985658b87",
+        "playback.mp4": "36ab6d894381067fa5eab7d3b354447087c0df9d5c89b3e1e6e35e66153583fc",
+        "mm_primary.rttm": "abc84b6f42d9b9ff38fb2cc3563ea97a66448fa4e1db0f2f803e34730124eb79",
+        "mm_dpe.rttm": "874985bdd515dbee6525449ae46139d82120faea3cd942d8c0d81c56cb6bff56",
+        "ground_truth.rttm": "ee54258be40366d2034090ee66dbf556526b47f5091f602240d162723de437e2",
+        "timeline.json": "78f15458a8ba42a7b3f85836f4597bd1b9c91ab2b839da5aed667bd38177d8c9",
+        "official_face_boxes.csv": "3c9d79f2ccae95b491424dbd72648ee4acad66cc293ba4ff4bde0ffe1458ab49",
+        "verified_operations.json": "0b0e3b2c08695dc0d9a42c41f39c0f03acafec8fa954a35b911e505b50b75209"
+      },
+      "recording_DER": {
+        "primary": 5.208801729014665,
+        "dpe": 3.288318997403576
+      },
+      "assets": {
+        "local": {
+          "stem": "keep-local",
+          "window_ms": [
+            64800,
+            67400
+          ],
+          "crop_xywh": [
+            232,
+            54,
+            844,
+            474
+          ],
+          "focus_speakers": [
+            "mm_1",
+            "mm_2"
+          ],
+          "video_frames": 65,
+          "gif_frames": 33,
+          "gif_duration_ms": 3840,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 332474,
+              "sha256": "1bca778e5a6d6a0e75f9725e38cc0f9e7cf9a6442c483f81a2bf0e40a5dd7656"
+            },
+            "gif": {
+              "bytes": 1538614,
+              "sha256": "6ffa28f49bd865dde7c3a06650758874ec2484fb9172a7f3eb5710bc240d029c"
+            },
+            "jpg": {
+              "bytes": 131005,
+              "sha256": "f06585fa61537b660fc96df68d48a31ef4e88c3f8a50a82adbd57c8558a6a192"
+            }
+          }
+        },
+        "context": {
+          "stem": "keep-context",
+          "window_ms": [
+            61080,
+            71120
+          ],
+          "crop_xywh": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "focus_speakers": [
+            "mm_0",
+            "mm_1",
+            "mm_2"
+          ],
+          "video_frames": 251,
+          "gif_frames": 126,
+          "gif_duration_ms": 11280,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 961571,
+              "sha256": "ea588c74042122ec0dcd3bf4c809c702d2b72484223f2d84535fe1e63bef8727"
+            },
+            "gif": {
+              "bytes": 4326739,
+              "sha256": "b30b26a6a3a1f78ba0a9d7a257d7c9bfc38f2fedc2aed51a0e8d8d232b49c820"
+            },
+            "jpg": {
+              "bytes": 138755,
+              "sha256": "00a8bb238494e2f9e93b7fa3af2d2fc2f802aae52d7b90095b58bff2b3c68fce"
+            }
+          }
+        }
+      },
+      "recording": {
+        "video": "keep-recording.mp4",
+        "timeline": "keep-recording.json",
+        "source_sha256": "36ab6d894381067fa5eab7d3b354447087c0df9d5c89b3e1e6e35e66153583fc",
+        "unchanged_from_SD_demo": true
+      },
+      "original_sources_unchanged": true
+    },
+    {
+      "kind": "Add",
+      "case": "few_02731",
+      "sid": "02731",
+      "split": "Test Few",
+      "duration": 100.751375,
+      "operation": {
+        "start": 81704,
+        "end": 83299,
+        "primary": [],
+        "dpe": [
+          "mm_2"
+        ],
+        "ground_truth": [
+          "mm_2"
+        ],
+        "kind": "Add",
+        "label": "补回漏检语音",
+        "added": [
+          "mm_2"
+        ],
+        "removed": [],
+        "corrected_person_ms": 1595,
+        "preserved_person_ms": 0,
+        "ranking_ms": 1595,
+        "id": "correction_1",
+        "window_start": 80252,
+        "window_end": 84752,
+        "collar_ms": 250,
+        "verified": "DPE active speaker set equals GT; Primary differs throughout core"
+      },
+      "focus_speakers": [
+        "mm_2"
+      ],
+      "headline": "Recover S3",
+      "selection_reason": "A continuous missed utterance is restored.",
+      "source_sha256": {
+        "video.mp4": "0c1e25bc1d050f4d9437dce140774a0d88374fd31fc3048a6a9d71feecded753",
+        "audio.wav": "cc79aa478eec342ac019fbb7cffb5c284fcf70e15d551bb43ec7f2f1a02dead7",
+        "playback.mp4": "23760d6a672a1bed2528ae2a9206ffc48c5ff4d99a771afc27e4848d3a9a0abf",
+        "mm_primary.rttm": "d6847d85181bbd8bd27ca135b0d2f1c43815e7cb7a36456c55673ef51fa50cb3",
+        "mm_dpe.rttm": "708f129a3f5bf1f93ab5d03a1ec54fbf87676ffe341933f59894c66200f85b3d",
+        "ground_truth.rttm": "44649466b819cd60927e20c4e260620a897e46d1d886d08e78fe6178f28c2d3d",
+        "timeline.json": "6d377f60775daedb9a31bb8397450bb0bea84dde7d296a2a4e7ab000965e01f3",
+        "official_face_boxes.csv": "83cd9952f4a7452ec21ba04c59d4b809ab3d38c69b7a8d331b1f8489a73b11f6",
+        "verified_operations.json": "200c5db576b4a7e67a2fb1c918d54e7bd7e8fecdf8a9a8cea24737f7fb16e770"
+      },
+      "recording_DER": {
+        "primary": 19.41935355227214,
+        "dpe": 8.725648541404956
+      },
+      "assets": {
+        "local": {
+          "stem": "add-local",
+          "window_ms": [
+            81080,
+            83920
+          ],
+          "crop_xywh": [
+            498,
+            88,
+            774,
+            434
+          ],
+          "focus_speakers": [
+            "mm_2"
+          ],
+          "video_frames": 71,
+          "gif_frames": 36,
+          "gif_duration_ms": 4080,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 296510,
+              "sha256": "74febd4cbd1607ac3095b480e999232d303d38b18173e9b332a0b71e1c2f46a0"
+            },
+            "gif": {
+              "bytes": 1569424,
+              "sha256": "2a65424190ceb3f0cb6c954840a376ec65091c09becd46393abcb172858f229f"
+            },
+            "jpg": {
+              "bytes": 96469,
+              "sha256": "9918a2f6828fe6d1d7f2e92f50c6adf987f40d4c9bcbbdfd0b37646fbaa45432"
+            }
+          }
+        },
+        "context": {
+          "stem": "add-context",
+          "window_ms": [
+            77480,
+            87520
+          ],
+          "crop_xywh": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "focus_speakers": [
+            "mm_0",
+            "mm_1",
+            "mm_2",
+            "mm_3"
+          ],
+          "video_frames": 251,
+          "gif_frames": 126,
+          "gif_duration_ms": 11280,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 1027829,
+              "sha256": "aeddd8e9756517e689ce5b8bc6e626955e50f077362d7e6b59181a7f8187b7da"
+            },
+            "gif": {
+              "bytes": 6493783,
+              "sha256": "c4c3a4f18d17e789e4f30d68415abffb9856564ea3bd63bd0f5f098d871aeca1"
+            },
+            "jpg": {
+              "bytes": 121229,
+              "sha256": "6d506dd819dac0496155313e37106bef971e68c6611b0844f70e5a4c241d527f"
+            }
+          }
+        }
+      },
+      "recording": {
+        "video": "add-recording.mp4",
+        "timeline": "add-recording.json",
+        "source_sha256": "23760d6a672a1bed2528ae2a9206ffc48c5ff4d99a771afc27e4848d3a9a0abf",
+        "unchanged_from_SD_demo": true
+      },
+      "original_sources_unchanged": true
+    },
+    {
+      "kind": "Remove",
+      "case": "few_02036",
+      "sid": "02036",
+      "split": "Test Few",
+      "duration": 56.9353125,
+      "operation": {
+        "start": 34093,
+        "end": 34680,
+        "primary": [
+          "mm_0",
+          "mm_1"
+        ],
+        "dpe": [
+          "mm_0"
+        ],
+        "ground_truth": [
+          "mm_0"
+        ],
+        "kind": "Remove",
+        "label": "删除误报语音",
+        "added": [],
+        "removed": [
+          "mm_1"
+        ],
+        "corrected_person_ms": 587,
+        "preserved_person_ms": 0,
+        "ranking_ms": 587,
+        "id": "correction_1",
+        "window_start": 32137,
+        "window_end": 36637,
+        "collar_ms": 250,
+        "verified": "DPE active speaker set equals GT; Primary differs throughout core"
+      },
+      "focus_speakers": [
+        "mm_1"
+      ],
+      "headline": "Remove S2; retain S1",
+      "selection_reason": "A false second-speaker activation is removed.",
+      "source_sha256": {
+        "video.mp4": "ee023b5e9533f16246e5d17cd9b0a7373acd21eda1889cd16da371ae2137a79d",
+        "audio.wav": "e4d0805851834ffa0ed649f8fe280452fe7b330c8a542ae297af84aff09398b2",
+        "playback.mp4": "800875b5cba940b0f13b28469dc32cca82e7529c67f4159f9438a1343b5ef416",
+        "mm_primary.rttm": "f37108aaa8b4cd2b6243084dbae801051a8a9bd75af4b62c8dddc200db7bf6ea",
+        "mm_dpe.rttm": "d002137f919ff9ed3d2165c66d6ec515d534d0bdb49f73d95f8d9771a178d282",
+        "ground_truth.rttm": "de08e483344b28c78e19902a06926e9465cd34e51762d8e261b1b60b522578ab",
+        "timeline.json": "4f776c0f1766d68b84705778e587b71c011623a99cdce38a44a3ac1a70e93c87",
+        "official_face_boxes.csv": "93dccdec1c6d7f8243edf4606bb660a51420a7de90fbc13c449c982edd626557",
+        "verified_operations.json": "9c560629c76366c5117ab3e4b15d9a114fd5ba8fb5ad6467ab042b9d74148543"
+      },
+      "recording_DER": {
+        "primary": 9.684819155956383,
+        "dpe": 5.477170599880589
+      },
+      "assets": {
+        "local": {
+          "stem": "remove-local",
+          "window_ms": [
+            33480,
+            35280
+          ],
+          "crop_xywh": [
+            744,
+            160,
+            1174,
+            660
+          ],
+          "focus_speakers": [
+            "mm_1"
+          ],
+          "video_frames": 45,
+          "gif_frames": 23,
+          "gif_duration_ms": 3040,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 242214,
+              "sha256": "9e6f01f2fa4be0eebbec7f84fef25984c0c883b8a08585e32840a5f3edddcfd5"
+            },
+            "gif": {
+              "bytes": 1219718,
+              "sha256": "0099fc6d365eacd9e627b87322adae841693c5be66564ba4438af466a2bbee7e"
+            },
+            "jpg": {
+              "bytes": 132241,
+              "sha256": "45322c10c16b333dbede9cf5ec93ac37a16030f84d687b2bcd717e9f07192b90"
+            }
+          }
+        },
+        "context": {
+          "stem": "remove-context",
+          "window_ms": [
+            29360,
+            39400
+          ],
+          "crop_xywh": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "focus_speakers": [
+            "mm_0",
+            "mm_1",
+            "mm_2"
+          ],
+          "video_frames": 251,
+          "gif_frames": 126,
+          "gif_duration_ms": 11280,
+          "explanatory_hold_ms": 1200,
+          "files": {
+            "mp4": {
+              "bytes": 1134808,
+              "sha256": "14b574237195c460ea79c597b2acc831c421da99fc498e6b8429a08de708ee08"
+            },
+            "gif": {
+              "bytes": 4793155,
+              "sha256": "47d40233714ea5e21bb71b2aec54ce004071a08c192464b657edc49f587ba87e"
+            },
+            "jpg": {
+              "bytes": 168327,
+              "sha256": "70485af6e9685aef1dca1c276a0a3d2594f03d63158d3c5bbba72a560af0d5d1"
+            }
+          }
+        }
+      },
+      "recording": {
+        "video": "remove-recording.mp4",
+        "timeline": "remove-recording.json",
+        "source_sha256": "800875b5cba940b0f13b28469dc32cca82e7529c67f4159f9438a1343b5ef416",
+        "unchanged_from_SD_demo": true
+      },
+      "original_sources_unchanged": true
+    }
+  ]
+}

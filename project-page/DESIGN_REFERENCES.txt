@@ -1,0 +1,36 @@
+Design references — MM-DPE v2
+
+Nerfies (ICCV 2021): https://nerfies.github.io/
+  Centered paper title, author/affiliation block, dark rounded resource links,
+  a visual teaser before the abstract, narrow readable text and generous spacing.
+Mip-NeRF 360 (CVPR 2022): https://jonbarron.info/mipnerf360/
+  Let the research examples lead; concise figure captions and straightforward
+  paper/code/demo navigation, with research sections beneath the teaser.
+SuGaR (CVPR 2024): https://anttwo.github.io/sugar/
+  Clear abstract → method → qualitative examples → resources/citation structure.
+
+We adopt academic page structure, not the reference sites' identity or claims.
+No CVPR acceptance, award, paper URL or citation has been invented.
+All implementation is original HTML/CSS/JavaScript; no external font/CDN assets.
+
+Figure 2 is the color authority, using its original PPTX shape colors:
+  Theme purple #8463C6, Keep #A56BB7, Add #229C73, Remove #FF0000.
+  Speaker identities retain the blue/amber/teal/slate distinction.
+  White canvas, dark gray type, subtle pale-purple section backgrounds.
+
+Example selection:
+  01137 Keep: 1.389 seconds of correct two-speaker overlap retained.
+  02731 Add: 1.595 seconds of a fully missed S3 utterance recovered.
+  02036 Remove: 0.587 seconds of false S2 activity removed while S1 remains.
+Selected from existing verified SD_demo examples for visible people and clear
+edits. Six animations show both a fixed spatial/time crop and wider full-scene
+context. The complete recordings are also available, with synchronized tracks.
+Selection is qualitative and does not imply aggregate performance improvement.
+
+v3 typography and color system:
+  Main ink #292531; body #514D5B; secondary text #706A7B.
+  Accessible link purple #69459F; small Keep/Add/Remove labels use
+  #7E478F / #177455 / #BE303A while markers preserve Figure 2 values.
+  Heading 44/30/22 px; body 16–17 px; notes 12–13 px.
+  Content width 1160 px; long text 800 px; mobile gutters 18 px.
+  System Segoe UI Variable / Segoe UI stack, with no third-party font request.

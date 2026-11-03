@@ -32,30 +32,61 @@ SECRET_PATTERNS=[r'gh[pousr]_[A-Za-z0-9]{20,}',r'github_pat_[A-Za-z0-9_]{20,}',
 
 def discover():
     result=[]
+    generated=set()
+    storage=ROOT/'project-page/MEDIA_STORAGE.json'
+    if storage.exists():
+        for item in json.loads(storage.read_text(encoding='utf-8'))['files']:
+            name=item['path']
+            if not re.fullmatch(r'assets/v2/(keep|add|remove)-(local|context|recording)\.(gif|mp4)',name):raise RuntimeError('Invalid generated media path')
+            generated.add('project-page/'+name)
+            p=ROOT/'project-page'/name
+            if p.exists() and (p.stat().st_size!=item['bytes'] or hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256']):raise RuntimeError('Restored media differs: '+name)
     for path in ROOT.rglob('*'):
         rel=path.relative_to(ROOT)
         if any(p in EXCLUDED_DIRS or p.endswith('.egg-info') for p in rel.parts):continue
+        if rel.as_posix() in generated:continue
         if path.is_file():result.append(path)
     return sorted(result)
 
 
 def audit(check_git=False):
     files=discover();issues=[];manifest=[]
+    page_root=ROOT/'project-page'
+    page_manifest=page_root/'ASSET_MANIFEST.json'
+    page_files={}
+    if page_root.exists():
+        if not page_manifest.is_file():raise RuntimeError('project-page: missing explicit allowlist')
+        page_info=json.loads(page_manifest.read_text(encoding='utf-8'))
+        page_files={r['path']:r for r in page_info['files']}
+        if len(page_files)!=len(page_info['files']):raise RuntimeError('project-page: duplicate allowlist path')
+        if any(Path(n).is_absolute() or '..' in Path(n).parts for n in page_files):raise RuntimeError('project-page: unsafe allowlist path')
+        found={p.relative_to(page_root).as_posix() for p in files if p.is_relative_to(page_root)}
+        if found!=set(page_files)|{'ASSET_MANIFEST.json'}:raise RuntimeError('project-page: files differ from explicit allowlist')
     for path in files:
         rel=path.relative_to(ROOT);name=rel.as_posix()
         if path.is_symlink():issues.append(name+': symlink')
-        if len(rel.parts)==1:
+        is_page=rel.parts[0]=='project-page'
+        data=path.read_bytes()
+        if is_page:
+            page_name=path.relative_to(page_root).as_posix()
+            if page_name!='ASSET_MANIFEST.json':
+                expected=page_files[page_name]
+                if len(data)!=expected['bytes'] or hashlib.sha256(data).hexdigest()!=expected['sha256']:
+                    issues.append(name+': differs from curated project-page bytes')
+            allowed={'.html','.css','.js','.mjs','.json','.md','.txt','.svg','.png','.jpg','.gif','.mp4','.part'}
+            if path.suffix not in allowed and path.name not in {'.gitignore','.gitattributes','.nojekyll'}:issues.append(name+': unsupported project-page asset')
+            if len(data)>25*1024*1024:issues.append(name+': oversized project-page file')
+        elif len(rel.parts)==1:
             if name not in ALLOWED_ROOT:issues.append(name+': unapproved root file')
         elif rel.parts[0] not in ALLOWED_DIRS or path.suffix not in ALLOWED_EXT:
             issues.append(name+': unapproved file type or directory')
-        if path.suffix in FORBIDDEN_EXT:issues.append(name+': excluded data/weight extension')
+        if path.suffix in FORBIDDEN_EXT and not (is_page and path.suffix=='.mp4'):issues.append(name+': excluded data/weight extension')
         if rel.parts[0]=='assets' and (len(rel.parts)!=2 or path.name not in ASSETS):issues.append(name+': unapproved asset')
-        if path.stat().st_size>2*1024*1024:issues.append(name+': unexpected large file')
-        data=path.read_bytes()
+        if not is_page and path.stat().st_size>2*1024*1024:issues.append(name+': unexpected large file')
         if rel.parts[0]=='assets' and path.name in APPROVED_AUTHOR_FIGURES:
             if hashlib.sha256(data).hexdigest()!=APPROVED_AUTHOR_FIGURES[path.name]:
                 issues.append(name+': approved manuscript figure bytes changed')
-        if path.suffix not in {'.gif','.png'}:
+        if path.suffix not in {'.gif','.png','.jpg','.mp4','.part'}:
             text=data.decode('utf-8')
             # Do not match the scanner's own detection patterns.
             if path.name!='audit_release.py':
@@ -88,8 +119,9 @@ def audit(check_git=False):
             if actual!=blob:issues.append(name+': Git index differs from audited working bytes')
     if issues:raise RuntimeError('\n'.join(issues))
     return {'passed':True,'file_count':len(files),'payload_bytes':sum(p['bytes'] for p in manifest),
-            'training_code':False,'datasets':False,'checkpoints':False,
-            'standalone_dataset_media':False,'manuscript_figure_with_example_frame':True,'files':manifest}
+            'training_code':False,'datasets':False,'checkpoints':False,'real_media':bool(page_files),
+            'standalone_dataset_media':bool(page_files),'manuscript_figure_with_example_frame':True,
+            'project_page':bool(page_files),'media_scope':'Three selected SD_demo recordings and derived presentation clips only' if page_files else 'Approved manuscript figures only','files':manifest}
 
 
 if __name__=='__main__':

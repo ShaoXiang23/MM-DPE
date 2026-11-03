@@ -6,7 +6,7 @@
 **Shaoxiang Guo · Susanto Rahardja**  
 浙江大学 · 信息与电子工程学院
 
-[**方法**](#方法) &nbsp; / &nbsp; [**结果**](#结果) &nbsp; / &nbsp; [**快速开始**](#快速开始) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**English**](README.md)
+[**项目网页**](project-page/README.md) &nbsp; / &nbsp; [**方法**](#方法) &nbsp; / &nbsp; [**结果**](#结果) &nbsp; / &nbsp; [**快速开始**](#快速开始) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**English**](README.md)
 
 <sub>论文准备中 · 私有研究仓库</sub>
 
@@ -122,5 +122,11 @@ mm-dpe infer --features /local/features/recording.npz \
 包含 **1,215,299 参数的 ConfidenceEditor**、三个 Primary 神经组件、MSDWild 物理视窗联合解码、输入校验与 RTTM 导出。已有 8 项 CPU 检查，以及四套 Editor 在合成输入上与原实现的逐元素一致性记录，见[验证凭据](docs/VALIDATION.json)。
 
 推理包不包含训练代码、数据集、标签、特征缓存和权重；论文结构图经作者授权加入。仓库保持 **Private**，不开启 Pages。论文正式元信息确定后补充 BibTeX。代码沿用作者选择的 [MIT License](LICENSE)，外部资源遵循各自许可。
+
+## 私有项目网页
+
+[project-page/](project-page/README.md) 保存这一版学术项目页，以及真实 Keep、Add、Remove 的 6 个 GIF、6 个带声音片段、3 个完整 SD_demo 录制与展示时间轴。从仓库根目录运行 `node project-page/preview.mjs 8768`，再打开 `http://127.0.0.1:8768/` 即可本地预览。大媒体按无损分块保存，启动时自动校验 SHA256 并还原。
+
+这些精选展示素材是推理包媒体排除规则的有限例外，沿用原数据/媒体条款，不由 MIT 代码许可证重新授权。项目网页与推理代码分目录维护，保持 Private，不开启 Pages。
 
 首页延续项目网页的风格，并参考 [SuGaR](https://github.com/Anttwo/SuGaR)、[Nerfies](https://github.com/google/nerfies) 与 [Segment Anything](https://github.com/facebookresearch/segment-anything) 的研究仓库组织方式。这里的方法图和结果图均来自本项目已有图件。

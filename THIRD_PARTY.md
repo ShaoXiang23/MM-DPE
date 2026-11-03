@@ -1,10 +1,10 @@
 # Upstream resources and attribution
 
-No third-party model source or checkpoint is vendored in the inference package. The owner-approved manuscript Figure 2 includes its original illustrative video frame; no standalone dataset footage is added by this documentation update. The following projects describe resources used by the broader research pipeline or its documentation.
+No third-party model source or checkpoint is vendored. The owner-approved manuscript Figure 2 retains its original illustrative frame. The private `project-page/` also contains three selected MSDWild/SD_demo recordings and their derived presentation media; original dataset/media terms apply, separately from the root MIT code license. The following projects describe resources used by the broader research pipeline or its documentation.
 
 | Resource | Role | Distribution in this repository |
 |---|---|---|
-| [MSDWild](https://github.com/X-LANCE/MSDWILD) | Audio-visual diarization dataset and annotations | None; obtain from the owner |
+| [MSDWild](https://github.com/X-LANCE/MSDWILD) | Audio-visual diarization dataset and annotations | Selected private project-page demonstrations only; obtain full data from the owner |
 | [MISP 2022 baseline](https://github.com/mispchallenge/misp2022_baseline) | Separate official AVSD Primary route | Link and method context only |
 | [Lipreading using TCNs](https://github.com/mpc001/Lipreading_using_Temporal_Convolutional_Networks) | External Lip encoder family and preprocessing reference | None |
 | [S³FD](https://github.com/sfzhang15/SFD) | Face detector method for the automatic condition | None |

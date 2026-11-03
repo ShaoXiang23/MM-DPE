@@ -1,0 +1,15 @@
+# Explicit exceptions for the curated presentation assets only.
+!assets/v2/*.mp4
+*.zip
+*.log
+.env*
+node_modules/
+
+# Restored automatically from verified binary chunks.
+/assets/v2/add-context.gif
+/assets/v2/add-recording.mp4
+/assets/v2/keep-context.gif
+/assets/v2/keep-recording.mp4
+/assets/v2/remove-context.gif
+/assets/v2/remove-recording.mp4
+*.restore-*.tmp

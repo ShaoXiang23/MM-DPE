@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "encoding": "unchanged binary chunks",
+  "files": [
+    {
+      "path": "assets/v2/add-context.gif",
+      "bytes": 6493783,
+      "sha256": "c4c3a4f18d17e789e4f30d68415abffb9856564ea3bd63bd0f5f098d871aeca1",
+      "parts": [
+        {
+          "path": "media-parts/add-context.gif.000.part",
+          "bytes": 1500000,
+          "sha256": "61c8aa722506537984b59cc5f81fba616eca4163f5bab031670a949f3ff49ef3"
+        },
+        {
+          "path": "media-parts/add-context.gif.001.part",
+          "bytes": 1500000,
+          "sha256": "24dc96e68b8693442e82a1ca062d4b9d340a0e102443accbb1b97e40f62e8154"
+        },
+        {
+          "path": "media-parts/add-context.gif.002.part",
+          "bytes": 1500000,
+          "sha256": "e476d8dcdb3cf1feb6ee7597ebb9e9ce3b2ee30a8d8caf660a2c2d2790798fc7"
+        },
+        {
+          "path": "media-parts/add-context.gif.003.part",
+          "bytes": 1500000,
+          "sha256": "6496429d72af9bf0fed13dc7da84226f4f8b0dc2c2ecfe79ec900ba5e964c850"
+        },
+        {
+          "path": "media-parts/add-context.gif.004.part",
+          "bytes": 493783,
+          "sha256": "50c050b08a38604dd2c1974387af2ac8c75b4e7e65d11835e456fd30e8d7d2da"
+        }
+      ]
+    },
+    {
+      "path": "assets/v2/add-recording.mp4",
+      "bytes": 18505827,
+      "sha256": "23760d6a672a1bed2528ae2a9206ffc48c5ff4d99a771afc27e4848d3a9a0abf",
+      "parts": [
+        {
+          "path": "media-parts/add-recording.mp4.000.part",
+          "bytes": 1500000,
+          "sha256": "afe8552bff57a737c3ecfa4eeb96ceb342047c11b396b4116210829bb4fa5d45"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.001.part",
+          "bytes": 1500000,
+          "sha256": "248f17ed973305f21b44f467909d6d668312365de446f374610297551f852a90"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.002.part",
+          "bytes": 1500000,
+          "sha256": "feaf07774b5b1cd76ee9b899ee5315da4705171a1afdd06796784927ab6597a2"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.003.part",
+          "bytes": 1500000,
+          "sha256": "cfaa46a2dcbdeca1453838bbd18803d47940e962aafb91fb2d89667cd4580741"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.004.part",
+          "bytes": 1500000,
+          "sha256": "bee54ae89f875dfe2a13f7f1685aa9da7aa8f2f1cdc8c9c06b68b5ffa660226c"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.005.part",
+          "bytes": 1500000,
+          "sha256": "c76dd08aa9d0689d6b02ca900e719d8ac6a168374802f9979bcb04f890873510"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.006.part",
+          "bytes": 1500000,
+          "sha256": "785a0cd8100e90622b2692a73fd6376e2cdbd85a74ba751335496739f2874357"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.007.part",
+          "bytes": 1500000,
+          "sha256": "f1ccc072c1c596dbffcf4b649300a4dd431813e0934110d1b4ab3dfbc8bc7e6c"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.008.part",
+          "bytes": 1500000,
+          "sha256": "7bffe09609b477049483b3dd9410cfd24538aa0640d58a3a0497c65d0c0dbca1"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.009.part",
+          "bytes": 1500000,
+          "sha256": "3aa51712300fa0858fdaa38ce28865ce53d63376eec3afeb1c05627b14d89b05"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.010.part",
+          "bytes": 1500000,
+          "sha256": "6b33011ea551f7e3fd941ca1a4a1594dacd465c3c3fcd86389ad6e99cc083da9"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.011.part",
+          "bytes": 1500000,
+          "sha256": "67274b9fc850c1ef7cdb5e7336137d8532ef6cc2f17559dfc3b1a46c675837c5"
+        },
+        {
+          "path": "media-parts/add-recording.mp4.012.part",
+          "bytes": 505827,
+          "sha256": "ec89fa56dc542a3db24b9b6c1ada52fcc7eac3e0d67ae0740b28f2a28bf46c0a"
+        }
+      ]
+    },
+    {
+      "path": "assets/v2/keep-context.gif",
+      "bytes": 4326739,
+      "sha256": "b30b26a6a3a1f78ba0a9d7a257d7c9bfc38f2fedc2aed51a0e8d8d232b49c820",
+      "parts": [
+        {
+          "path": "media-parts/keep-context.gif.000.part",
+          "bytes": 1500000,
+          "sha256": "f8eefd2be8640200519b50b7cbfbbb38b6002421ca01f504f1e6efd13a655a2f"
+        },
+        {
+          "path": "media-parts/keep-context.gif.001.part",
+          "bytes": 1500000,
+          "sha256": "1cd834340fa79b95ad3994f2ae6cd4bc030761511a6e2876f68670bd1e092c11"
+        },
+        {
+          "path": "media-parts/keep-context.gif.002.part",
+          "bytes": 1326739,
+          "sha256": "64300119fce21fce347d07bd964ddbf060937b147998f08bfbddc90a9fbb80c5"
+        }
+      ]
+    },
+    {
+      "path": "assets/v2/keep-recording.mp4",
+      "bytes": 9670158,
+      "sha256": "36ab6d894381067fa5eab7d3b354447087c0df9d5c89b3e1e6e35e66153583fc",
+      "parts": [
+        {
+          "path": "media-parts/keep-recording.mp4.000.part",
+          "bytes": 1500000,
+          "sha256": "a9e5f03e5ad32146d12a9321f8c499ca08685bd30d2e429028e2d5c7f79f232a"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.001.part",
+          "bytes": 1500000,
+          "sha256": "6a16df64171876bd8f9953c1954f35f4de3f0439e9821525bb0bff28b3ac7770"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.002.part",
+          "bytes": 1500000,
+          "sha256": "39a87937e1ef81b3007eece9c4b38d92c8c0c537e5df1e9cf17a17dc85d12d2b"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.003.part",
+          "bytes": 1500000,
+          "sha256": "7fe4928ee164798221f5b3dd83bf68397b0c3ed780929f0ec176e567cb3a146a"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.004.part",
+          "bytes": 1500000,
+          "sha256": "87cd0f530824530b9d7c726b79a5327b025acef27076d601ed4e4dba942d8d92"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.005.part",
+          "bytes": 1500000,
+          "sha256": "ab75339b0358a03654de0c229265b24f21fce667633d4f5cd048ca9b0cd7c4ca"
+        },
+        {
+          "path": "media-parts/keep-recording.mp4.006.part",
+          "bytes": 670158,
+          "sha256": "ac771aaee403be2f6826735a24eded129eec7b96dd22622f03c518b11224fc09"
+        }
+      ]
+    },
+    {
+      "path": "assets/v2/remove-context.gif",
+      "bytes": 4793155,
+      "sha256": "47d40233714ea5e21bb71b2aec54ce004071a08c192464b657edc49f587ba87e",
+      "parts": [
+        {
+          "path": "media-parts/remove-context.gif.000.part",
+          "bytes": 1500000,
+          "sha256": "02e65993b2928803637718fd6dc28a4e2d1589780a11354e7e615002147e637b"
+        },
+        {
+          "path": "media-parts/remove-context.gif.001.part",
+          "bytes": 1500000,
+          "sha256": "154e468a09904168c37fbab073bea8cc1b3f74eb3d79eca78172035308747275"
+        },
+        {
+          "path": "media-parts/remove-context.gif.002.part",
+          "bytes": 1500000,
+          "sha256": "a0a323c0d814626ea13cbe1c1e746e7bc66284bebeb2a80580f0a8b5356b0dcb"
+        },
+        {
+          "path": "media-parts/remove-context.gif.003.part",
+          "bytes": 293155,
+          "sha256": "d9b9e850f622da986e99ec58fae2e86966a1a5447853bff6cd31d8ef5af79f94"
+        }
+      ]
+    },
+    {
+      "path": "assets/v2/remove-recording.mp4",
+      "bytes": 17548691,
+      "sha256": "800875b5cba940b0f13b28469dc32cca82e7529c67f4159f9438a1343b5ef416",
+      "parts": [
+        {
+          "path": "media-parts/remove-recording.mp4.000.part",
+          "bytes": 1500000,
+          "sha256": "b8b502b294d7267e4f38b987724dcf5fe62d0580be381ecbcd9294532221abfc"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.001.part",
+          "bytes": 1500000,
+          "sha256": "24aba1795b38ea2ee0e75fd562bcda5b45faff9bf5c86ad81341acf75e0c5a02"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.002.part",
+          "bytes": 1500000,
+          "sha256": "56a3197f33fd498122303eca53e30aa4ed3e263c7f105740b9e4c3de090511a4"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.003.part",
+          "bytes": 1500000,
+          "sha256": "72699f88146d873f085c9edf03a374709b2b71e0a35bb524873ea9c942b600fa"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.004.part",
+          "bytes": 1500000,
+          "sha256": "661be121c517d625670b0dcb9b95b59e3d919258ede2987f9af471ed1313579e"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.005.part",
+          "bytes": 1500000,
+          "sha256": "770167d718fc7d43675e0eda6295da4d16f0902f4534f285543c41e276072c0a"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.006.part",
+          "bytes": 1500000,
+          "sha256": "71fc2b99fc86a8bacaaeb1ba73ab09d1dfbb782076f1dc9d2bcc0ec1266fd494"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.007.part",
+          "bytes": 1500000,
+          "sha256": "7a725dd341407a54446692dd91bcafcc4fdfbcee728fafbc5f22c51ea7b838ce"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.008.part",
+          "bytes": 1500000,
+          "sha256": "5dec63c4f78a58e2e2545173298d4c408b7d4a91b144f566ccecedeb380ac113"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.009.part",
+          "bytes": 1500000,
+          "sha256": "3405b5e430ae97d80bab7d52541e384ce972c0db67d564bf62c1c7e32803a89f"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.010.part",
+          "bytes": 1500000,
+          "sha256": "70a497b79c075e030485495f3148177277f2497058d3dee48dfab9fdb0390505"
+        },
+        {
+          "path": "media-parts/remove-recording.mp4.011.part",
+          "bytes": 1048691,
+          "sha256": "665f30530f928684ff42b400f58de8a9238c3449fa12b30553a7b044944f3521"
+        }
+      ]
+    }
+  ]
+}

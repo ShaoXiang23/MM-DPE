@@ -17,3 +17,10 @@
 - Registered four matched configurations and preserved evaluation limitations.
 - Excluded training implementation, datasets, weights and real media.
 
+
+## Private project-page addition — 2026-11-04
+
+- Colocated the refined Figure 2 themed academic page under `project-page/`.
+- Added six real GIFs, six audio clips, three full recordings and display timelines.
+- Generate the downloadable ZIP on demand to avoid duplicate binary storage.
+- Preserved inference source/configuration/test files; repository remains private and Pages disabled.

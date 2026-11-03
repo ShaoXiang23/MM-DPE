@@ -17,11 +17,11 @@
 | Candidate registration/evidence builder | External | Scheme-specific frozen implementation needed |
 | Training implementation | No | No optimizer, losses, target builders or training launcher |
 | Model files | No | Server-only task-weight package |
-| Dataset/labels/features | No | Kept outside the inference package |
-| Standalone dataset media | No | The inference package includes only the approved example embedded in manuscript Figure 2 |
-| Hosted project site | No | Existing separate local project page remains independent |
+| Full datasets/training labels/features | No | Kept outside Git |
+| Selected real presentation media | Yes | Three SD_demo recordings, derived clips and display metadata under project-page/ only |
+| Hosted project site | No | Project-page sources included; local preview only, Pages disabled |
 
 The repository is a private code pre-release and preserves the MIT License selected by its owner when creating the GitHub repository. The license applies to included code; it does not redistribute or relicense external data and checkpoints. A later public release still needs verified manuscript metadata and an explicit visibility change. No GitHub Pages workflow or publication action is included.
 
-The build process selects named inference definitions from frozen source and records source-file hashes in [source_provenance.json](source_provenance.json). It does not copy a research directory wholesale. `scripts/audit_release.py` rejects unexpected files, checkpoint/media/data extensions, training code patterns and common credential signatures. Synthetic assets and the specific author-approved manuscript figures are explicitly allowlisted. Figure provenance is in [figure_provenance.json](figure_provenance.json).
+The build process selects named inference definitions from frozen source and records source-file hashes in [source_provenance.json](source_provenance.json). It does not copy a research directory wholesale. `scripts/audit_release.py` rejects unexpected files, checkpoint/media/data extensions, training code patterns and common credential signatures. Synthetic assets and the specific author-approved manuscript figures are explicitly allowlisted; see [figure provenance](figure_provenance.json). The user-authorized `project-page/` addition uses a separate exact file/size/SHA256 allowlist; broad media, datasets and weights remain rejected elsewhere.
 

@@ -7,7 +7,7 @@
 Zhejiang University  
 <sub>College of Information Science and Electronic Engineering</sub>
 
-[**Method**](#method) &nbsp; / &nbsp; [**Results**](#results) &nbsp; / &nbsp; [**Quick start**](#quick-start) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**中文**](README.zh-CN.md)
+[**Project page**](project-page/README.md) &nbsp; / &nbsp; [**Method**](#method) &nbsp; / &nbsp; [**Results**](#results) &nbsp; / &nbsp; [**Quick start**](#quick-start) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**中文**](README.zh-CN.md)
 
 <sub>Manuscript in preparation · Private research repository</sub>
 
@@ -124,6 +124,12 @@ The preparation sequence is **local media → synchronized observations → froz
 The release includes the **1,215,299-parameter ConfidenceEditor**, SpeakingFace/MMRelation/ActivityPrimary component definitions, the MSDWild physical-view joint decoder, input validation, and RTTM export. Eight CPU checks and a synthetic forward comparison against all four frozen Editor checkpoints are recorded in [VALIDATION.json](docs/VALIDATION.json). These checks establish the stated component compatibility, not a new full-dataset reproduction.
 
 Training code, datasets, labels, feature caches and checkpoints are excluded from the inference package. The original manuscript structure figure is included with the owner's approval. The repository remains **Private**, with GitHub Pages disabled.
+
+## Private project page
+
+The refined academic page and real Keep/Add/Remove demonstrations are colocated in [project-page/](project-page/README.md): six GIFs, six audio-enabled clips, three full SD_demo recordings and display timelines. Run `node project-page/preview.mjs 8768` from the repository root, then open `http://127.0.0.1:8768/`. Large media are stored in lossless pieces and restored automatically with SHA256 verification.
+
+This presentation folder is a limited exception to the inference package's media exclusion. Original dataset/media terms apply; the MIT code license does not relicense the footage. The repository remains private and Pages stays disabled.
 
 ## Citation and acknowledgements
 
