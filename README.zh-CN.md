@@ -1,132 +1,91 @@
+<h1 align="center"><img src="project-page/assets/favicon.svg" width="32" height="32" alt=""> MM-DPE</h1>
+<p align="center"><strong>面向音视频说话人日志的<br>多模态动态提示编辑器</strong></p>
+<p align="center">Shaoxiang Guo &nbsp;·&nbsp; Susanto Rahardja<br><sub>浙江大学 · 信息与电子工程学院</sub></p>
+
 <div align="center">
 
-# MM-DPE
-### 面向音视频说话人日志的多模态动态提示编辑器
-
-**Shaoxiang Guo · Susanto Rahardja**  
-浙江大学 · 信息与电子工程学院
-
-[**项目网页**](project-page/README.md) &nbsp; / &nbsp; [**方法**](#方法) &nbsp; / &nbsp; [**结果**](#结果) &nbsp; / &nbsp; [**快速开始**](#快速开始) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**English**](README.md)
-
-<sub>论文准备中 · 私有研究仓库</sub>
-
-<br>
-
-<a href="assets/method.png"><img src="assets/method.png" width="100%" alt="论文 Figure 2：音视频前端、动态结构提示、说话人编码、上下文聚合、时间与说话人注意力，以及联合 Keep/Add/Remove 解码。"></a>
-
-**保留正确活动 · 恢复遗漏语音 · 移除错误激活**  
-<sub>直接采用本地论文 Figure 2，点击可查看完整分辨率</sub>
+[🎬 项目页](project-page/README.md) &nbsp;·&nbsp; [方法](#方法) &nbsp;·&nbsp; [📊 结果](#结果) &nbsp;·&nbsp; [快速开始](#快速开始) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
+<p align="center">
+<a href="project-page/assets/v2/keep-local.jpg"><img src="project-page/assets/v2/keep-local.jpg" width="258" alt="Keep 保留 S2 和 S3 的重叠语音。"></a>
+<a href="project-page/assets/v2/add-local.jpg"><img src="project-page/assets/v2/add-local.jpg" width="258" alt="Add 恢复漏掉的 S3 语音。"></a>
+<a href="project-page/assets/v2/remove-local.jpg"><img src="project-page/assets/v2/remove-local.jpg" width="258" alt="Remove 移除多余的 S2 激活并保留 S1。"></a>
+</p>
+
+**Keep · Add · Remove。** 中间的样例中，初稿漏掉了 S3 的一段语音，MM-DPE 恢复了这 1.595 秒发言。点击图片可以查看细节，[本地项目页](project-page/README.md)可播放带声音的片段和时间轴。
+
 ## 摘要
 
-音视频说话人日志利用语音和视觉线索判断“谁在什么时候说话”。重叠语音、说话人组成变化以及视觉缺失，使稳定的身份归属与活动检测具有挑战。**MM-DPE** 将初始日志的细化建模为结构化编辑，用动态会话结构和身份对齐的多模态证据共同指导修正。
-
-预测的重叠模式与说话人组成关系形成连续结构提示，引导说话人编码以及相邻窗口中音频、Face、Lip 证据的聚合。统一 Editor 通过时间注意力和说话人间注意力输出 **Keep、Add、Remove** 分数，再联合解码活动说话人集合。下面在 AVA-AVD、AMI 和 MSDWild 上，仅比较各自配套的 MM Primary 与 MM-DPE。
+音视频说话人日志回答“谁在什么时候说话”。多人同时开口时，初稿可能只识别出一位说话人，也可能把语音分给已经停止发言的人。MM-DPE 将预测的重叠模式与说话人组成变化编码为连续结构提示，用它从相邻窗口聚合与候选身份对齐的语音、面部和唇动证据。时间注意力和说话人间注意力为每位候选人计算 Keep、Add、Remove 分数，联合解码器据此选出修正后的活动说话人集合。
 
 ## 方法
 
-1. **描述会话结构：** 从多模态观测中预测重叠与说话人组成。
-2. **聚合说话人证据：** 用动态提示引导编码及上下文聚合，保留模态缺失 mask。
-3. **统一编辑与解码：** 联合时间和说话人信息，以 Keep/Add/Remove 细化初稿。
+[![Figure 2，音视频前端、动态提示、两个注意力方向及活动说话人联合解码。](assets/method.png)](assets/method.png)
 
-动态提示是连续结构向量，图中文字只是语义示意。身份纠正由 Remove 与 Add 协同表达。[网络与推理细节 →](docs/METHOD.md)
+**Figure 2.** 时间注意力跟踪同一候选人在相邻窗口中的活动，说话人间注意力比较同一时刻的不同候选人。两者共同支持保留重叠语音，也能通过移除一个候选人并加入另一个来纠正身份。[网络结构与解码](docs/METHOD.md)
 
 ## 结果
 
-**只做自身配套对比：MM Primary → MM-DPE。** DER 越低越好。降低值取 MM Primary 与 MM-DPE 的 DER 之差，按完整精度计算后保留四位小数。所有行均为 0.25 秒 collar、计入重叠、完整音频 UEM。直接复用本地已完成的误差分解图；表格保留冻结记录的四位小数。
+每行比较同一条件下的 **MM Primary 初稿**和 **MM-DPE 编辑结果**。**DER 降低值 = 初稿 DER − 编辑后 DER**。例如，AVA-AVD 使用参考 VAD 时，按两位小数显示为 **19.46 − 16.98 = 2.48**。表格先用完整精度计算差值，再保留四位小数。
 
-### 使用 Ref-VAD
-
-<a href="assets/results-ref-vad.png"><img src="assets/results-ref-vad.png" width="100%" alt="AMI 与 AVA-AVD 使用 Ref-VAD 时的自身误差分解对比。"></a>
-
-| 数据集 | 测试集 | MM Primary ↓ | MM-DPE ↓ | DER 降低值 |
+| 数据集与划分 | 条件 | MM Primary | MM-DPE | DER 降低值 |
 |:--|:--|--:|--:|--:|
-| AVA-AVD | 54 段 | 19.4575 | **16.9793** | 2.4782 |
-| AMI SDM · Array01 | 16 场 | 14.2527 | **9.9936** | 4.2591 |
+| AVA-AVD · Test54 | 参考 VAD | 19.4575 | 16.9793 | **2.4782** |
+| AMI SDM · Test16 | 参考 VAD | 14.2527 | 9.9936 | **4.2591** |
+| AVA-AVD · Test54 | 预测 VAD | 34.3591 | 32.6732 | **1.6860** |
+| AMI SDM · Test16 | 预测 VAD | 19.6330 | 15.8012 | **3.8317** |
+| MSDWild · Few490 | 官方框／轨迹 | 10.9180 | 7.4250 | **3.4930** |
+| MSDWild · Few490 | 自动框／轨迹 | 11.4199 | 8.8221 | **2.5979** |
+| MSDWild · Many177 | 官方框／轨迹 | 25.3845 | 19.4230 | **5.9614** |
+| MSDWild · Many177 | 自动框／轨迹 | 28.1772 | 21.9159 | **6.2613** |
 
-### 不使用 Ref-VAD
+各组均使用 0.25 秒 collar，计入重叠语音，对完整音频评分。AVD 和 AMI 在两种 VAD 条件下均保留原有标注辅助视觉关联。MSDWild 使用预测语音活动，分别配套官方或自动轨迹。第二张图展示 Few490，表格另列 Many177 的两组结果。[协议与误差分项](docs/EVALUATION.md) · [完整精度](docs/results.json)
 
-<a href="assets/results-system-vad.png"><img src="assets/results-system-vad.png" width="100%" alt="无 Ref-VAD 条件下 AMI、AVA-AVD 与 MSDWild Few 的自身误差分解对比。"></a>
+<p align="center">
+<a href="assets/results-ref-vad.pdf"><img src="assets/results-ref-vad.png" width="385" alt="使用参考 VAD"></a>
+<a href="assets/results-system-vad.pdf"><img src="assets/results-system-vad.png" width="385" alt="无参考 VAD"></a>
+</p>
 
-| 数据集 | 评测条件 | MM Primary ↓ | MM-DPE ↓ | DER 降低值 |
-|:--|:--|--:|--:|--:|
-| AVA-AVD · Test54 | 预测时间 VAD | 34.3591 | **32.6732** | 1.6860 |
-| AMI SDM · Test16 | 预测时间 VAD | 19.6330 | **15.8012** | 3.8317 |
-| MSDWild · Few490 | 官方框／轨迹 | 10.9180 | **7.4250** | 3.4930 |
-| MSDWild · Few490 | 自动框／轨迹 | 11.4199 | **8.8221** | 2.5979 |
-| MSDWild · Many177 | 官方框／轨迹 | 25.3845 | **19.4230** | 5.9614 |
-| MSDWild · Many177 | 自动框／轨迹 | 28.1772 | **21.9159** | 6.2613 |
-
-**协议说明：** AVD/AMI 保留原有标注辅助视觉关联；替换时间 VAD 不意味着取消这些辅助。MSDWild 官方框只表示视觉几何条件，不等于使用参考语音活动。每行仅在其配套条件内比较；Many177 的两组结果补充在原 Few490 图之后。
-
-以上是已有冻结结果，此次没有重新训练或重评数据集。AVD 保持原 MAP 路线，AMI 使用最终统一 Editor 与固定校准风险解码，MSDWild 四行各有配套配置。[完整精度](docs/results.json) · [分项、协议与选模历史](docs/EVALUATION.md) · [来源哈希](docs/results_provenance.json)
+[使用参考 VAD · PDF](assets/results-ref-vad.pdf) &nbsp;·&nbsp; [无参考 VAD · PDF](assets/results-system-vad.pdf)
 
 ## 快速开始
 
-使用 Python 3.10–3.12；离线示意 demo 只需要 NumPy：
+克隆私有仓库后，在本地打开项目页即可查看三个选定案例及对应时间轴。
 
 ```bash
 git clone https://github.com/ShaoXiang23/MM-DPE.git
 cd MM-DPE
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+node project-page/preview.mjs 8768
+```
+
+浏览器打开 `http://127.0.0.1:8768/`。也可以在 Python 3.10–3.12 环境中运行合成时间轴示例。
+
+```bash
 python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
 mm-dpe demo --output outputs/demo
 ```
 
-打开 `outputs/demo/index.html`，可以播放、暂停、拖动时间轴，并查看导出的两份示意 RTTM。该示例使用合成数据，不需要权重。
+打开 `outputs/demo/index.html` 可播放、拖动时间轴，并查看导出的两份 RTTM。[Demo 指南](docs/DEMO.md)
 
-<details>
-<summary><strong>展开 Keep / Add / Remove 动图示意</strong></summary>
+### 神经网络推理
 
-<br>
-<img src="assets/actions.gif" width="100%" alt="合成初稿与编辑后时间轴的动作示意。">
-
-这里展示动作语义，不代表实测模型结果。[Demo 指南 →](docs/DEMO.md)
-
-</details>
-
-### 实际神经网络推理
-
-先按[安装文档](docs/INSTALL.md)准备 PyTorch，单独提供配套权重，并按[输入规范](docs/INPUT_SCHEMA.md)准备已绑定候选身份的特征包：
+随库提供的四套配置接收**已绑定候选身份的 MSDWild 特征包**及配套权重。先按[安装指南](docs/INSTALL.md)准备 PyTorch，再按[输入规范](docs/INPUT_SCHEMA.md)准备 NPZ 与元数据。
 
 ```bash
 mm-dpe validate-inputs --features /local/features/recording.npz \
   --metadata /local/features/recording.json
 mm-dpe infer --features /local/features/recording.npz \
-  --metadata /local/features/recording.json \
-  --scheme configs/GT_Few490.json --checkpoint-root /local/model_bundle \
-  --output outputs/recording.rttm --device cuda:0
+  --metadata /local/features/recording.json --scheme configs/GT_Few490.json \
+  --checkpoint-root /local/model_bundle --output outputs/recording.rttm --device cpu
 ```
 
-无 CUDA 时可用 `--device cpu`。CLI 检查 Editor SHA256，输出 RTTM 和来源记录。**当前随库提供的是 MSDWild 特征包到 RTTM 的稳定推理配置。** AVD/AMI 表格记录原研究系统的结果；原始媒体前端、注册和各自专用推理入口仍需外部配套实现。
+CLI 校验 Editor 哈希后输出 RTTM 和来源记录。AVD、AMI 各自沿用对应的外部前端与专用推理入口。[发布范围](docs/RELEASE_SCOPE.md)
 
-## 数据处理与文档
+## 数据处理
 
-| 文档 | 内容 |
-|:--|:--|
-| [安装与依赖](docs/INSTALL.md) | 固定版本、CPU/CUDA 环境、可选工具 |
-| [数据准备](docs/DATA_PREPARATION.md) | 划分、音视频同步、裁剪、mask、特征和候选证据 |
-| [输入规范](docs/INPUT_SCHEMA.md) | 张量形状、时间边界及校验 |
-| [权重配套](docs/CHECKPOINTS.md) | 配置与 SHA256，不含权重文件 |
-| [评测说明](docs/EVALUATION.md) | 数据条件、DER 分项与结果边界 |
-| [发布范围](docs/RELEASE_SCOPE.md) | 当前代码能力与外部依赖 |
+先固定录制清单和数据划分，对齐音频与视觉轨迹，用 mask 记录缺失的面部或唇动观测。运行配套 Primary，按其预测身份绑定候选证据，校验特征包后执行编辑，将保存的 RTTM 交给独立评分程序。[数据准备步骤](docs/DATA_PREPARATION.md) · [权重配套关系](docs/CHECKPOINTS.md)
 
-处理顺序为：**本地数据 → 同步观测 → 冻结编码器特征 → Primary 与候选证据 → 输入校验 → MM-DPE → 独立评分**。替换数据集、视觉条件或 Primary 前，请先检查完整处理指南。
-
-## 实现与引用
-
-包含 **1,215,299 参数的 ConfidenceEditor**、三个 Primary 神经组件、MSDWild 物理视窗联合解码、输入校验与 RTTM 导出。已有 8 项 CPU 检查，以及四套 Editor 在合成输入上与原实现的逐元素一致性记录，见[验证凭据](docs/VALIDATION.json)。
-
-推理包不包含训练代码、数据集、标签、特征缓存和权重；论文结构图经作者授权加入。仓库保持 **Private**，不开启 Pages。论文正式元信息确定后补充 BibTeX。代码沿用作者选择的 [MIT License](LICENSE)，外部资源遵循各自许可。
-
-## 私有项目网页
-
-[project-page/](project-page/README.md) 保存这一版学术项目页，以及真实 Keep、Add、Remove 的 6 个 GIF、6 个带声音片段、3 个完整 SD_demo 录制与展示时间轴。从仓库根目录运行 `node project-page/preview.mjs 8768`，再打开 `http://127.0.0.1:8768/` 即可本地预览。大媒体按无损分块保存，启动时自动校验 SHA256 并还原。
-
-这些精选展示素材是推理包媒体排除规则的有限例外，沿用原数据/媒体条款，不由 MIT 代码许可证重新授权。项目网页与推理代码分目录维护，保持 Private，不开启 Pages。
-
-首页延续项目网页的风格，并参考 [SuGaR](https://github.com/Anttwo/SuGaR)、[Nerfies](https://github.com/google/nerfies) 与 [Segment Anything](https://github.com/facebookresearch/segment-anything) 的研究仓库组织方式。这里的方法图和结果图均来自本项目已有图件。
+推理包提供 1,215,299 参数的 ConfidenceEditor、三个 Primary 神经组件和 MSDWild 联合解码器。已有检查详见[验证记录](docs/VALIDATION.json)。论文准备中。[代码许可](LICENSE) · [相关资源](THIRD_PARTY.md)

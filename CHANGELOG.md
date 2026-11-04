@@ -1,5 +1,11 @@
 # Changelog
 
+## README and figure labels · 2026-11-04
+
+- Put the existing Keep, Add and Remove examples at the top of both READMEs and use two small navigation icons for demos and results.
+- Consolidate the eight paired scores into one table. Use the same direct DER decrease as the eight-row project page in both performance PDFs.
+- Include the vector PDFs and render their GitHub previews from the same files.
+
 ## Presentation update — 2026-11-04
 
 - Reworked the English and Chinese landing READMEs around the project-page presentation.

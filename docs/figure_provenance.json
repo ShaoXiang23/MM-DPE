@@ -9,21 +9,53 @@
     "render_width_pixels": 2600
   },
   "results-ref-vad.png": {
-    "sha256": "35d44a90fb6c8a7a382b2ba345d9bb989030001e1adf826bbe0072fcf6448b0e",
-    "bytes": 356634,
-    "description": "Existing author-rendered error-decomposition figure, with Ref-VAD; 3600 x 1800",
     "source_filename": "MM_DPE_Test_With_RefVAD_v2_large_text.pdf",
-    "contains_manuscript_example_frame": false,
     "source_pdf_sha256": "de9446a88a1e35449c66ae6cbd76ee27e175e42bda2fd1492a7034d8cf4d6b6f",
-    "render_width_pixels": 3600
+    "contains_manuscript_example_frame": false,
+    "aggregate_source": "docs/results.json",
+    "aggregate_source_sha256": "2c18deb176c4377253a6f3ca0b3ee307e9a913ae4a47ae09d4904f0eb38230bb",
+    "decrease_formula": "MM Primary DER minus MM-DPE DER, before rounding",
+    "sha256": "f8a2607c269ee334f3262c13e7263cd22ea58974e4d60f0c8f49e880713bd310",
+    "bytes": 162441,
+    "description": "PDF-rendered preview of the author error-decomposition chart with reference VAD",
+    "render_width_pixels": 3600,
+    "companion_pdf": "results-ref-vad.pdf",
+    "companion_pdf_sha256": "7f6f9caeddb9de31b13e124db77f203117bf4d75afcf7fc27235e5eecc25abc6"
   },
   "results-system-vad.png": {
-    "sha256": "eee62b1916ef3b3bc9f90da105345217942226e6f1e9b53dca37961cd7f11742",
-    "bytes": 538412,
-    "description": "Existing author-rendered error-decomposition figure, without Ref-VAD; 2026-10-30 update; 3600 x 1800",
     "source_filename": "MM_DPE_Test_Without_RefVAD_v2_large_text.pdf",
-    "contains_manuscript_example_frame": false,
     "source_pdf_sha256": "110f8c07696f642a01e680baea5574042aa8a5c791ab510169d87b372690a7be",
-    "render_width_pixels": 3600
+    "contains_manuscript_example_frame": false,
+    "aggregate_source": "docs/results.json",
+    "aggregate_source_sha256": "2c18deb176c4377253a6f3ca0b3ee307e9a913ae4a47ae09d4904f0eb38230bb",
+    "decrease_formula": "MM Primary DER minus MM-DPE DER, before rounding",
+    "sha256": "40d64063ddce9d9810982d1254847f0ebbc71e85bffe96a8fab396760a4b1de6",
+    "bytes": 232748,
+    "description": "PDF-rendered preview of the author error-decomposition chart without reference VAD",
+    "render_width_pixels": 3600,
+    "companion_pdf": "results-system-vad.pdf",
+    "companion_pdf_sha256": "1d2f3008b1b5032a625bd71922f2c5ee57400dc0dc4d2826b4ef3214c9958455"
+  },
+  "results-ref-vad.pdf": {
+    "source_filename": "MM_DPE_Test_With_RefVAD_v2_large_text.pdf",
+    "source_pdf_sha256": "de9446a88a1e35449c66ae6cbd76ee27e175e42bda2fd1492a7034d8cf4d6b6f",
+    "contains_manuscript_example_frame": false,
+    "aggregate_source": "docs/results.json",
+    "aggregate_source_sha256": "2c18deb176c4377253a6f3ca0b3ee307e9a913ae4a47ae09d4904f0eb38230bb",
+    "decrease_formula": "MM Primary DER minus MM-DPE DER, before rounding",
+    "sha256": "7f6f9caeddb9de31b13e124db77f203117bf4d75afcf7fc27235e5eecc25abc6",
+    "bytes": 57709,
+    "description": "Vector PDF of the author error-decomposition chart with reference VAD, with direct DER decrease labels"
+  },
+  "results-system-vad.pdf": {
+    "source_filename": "MM_DPE_Test_Without_RefVAD_v2_large_text.pdf",
+    "source_pdf_sha256": "110f8c07696f642a01e680baea5574042aa8a5c791ab510169d87b372690a7be",
+    "contains_manuscript_example_frame": false,
+    "aggregate_source": "docs/results.json",
+    "aggregate_source_sha256": "2c18deb176c4377253a6f3ca0b3ee307e9a913ae4a47ae09d4904f0eb38230bb",
+    "decrease_formula": "MM Primary DER minus MM-DPE DER, before rounding",
+    "sha256": "1d2f3008b1b5032a625bd71922f2c5ee57400dc0dc4d2826b4ef3214c9958455",
+    "bytes": 63379,
+    "description": "Vector PDF of the author error-decomposition chart without reference VAD, with direct DER decrease labels"
   }
 }

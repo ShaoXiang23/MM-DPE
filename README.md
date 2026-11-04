@@ -1,138 +1,91 @@
+<h1 align="center"><img src="project-page/assets/favicon.svg" width="32" height="32" alt=""> MM-DPE</h1>
+<p align="center"><strong>A Multimodal Dynamic Prompt Editor<br>for Audio-Visual Speaker Diarization</strong></p>
+<p align="center">Shaoxiang Guo &nbsp;·&nbsp; Susanto Rahardja<br><sub>College of Information Science and Electronic Engineering · Zhejiang University</sub></p>
+
 <div align="center">
 
-# MM-DPE
-### A Multimodal Dynamic Prompt Editor<br>for Audio-Visual Speaker Diarization
-
-**Shaoxiang Guo · Susanto Rahardja**  
-Zhejiang University  
-<sub>College of Information Science and Electronic Engineering</sub>
-
-[**Project page**](project-page/README.md) &nbsp; / &nbsp; [**Method**](#method) &nbsp; / &nbsp; [**Results**](#results) &nbsp; / &nbsp; [**Quick start**](#quick-start) &nbsp; / &nbsp; [**Demo**](docs/DEMO.md) &nbsp; / &nbsp; [**中文**](README.zh-CN.md)
-
-<sub>Manuscript in preparation · Private research repository</sub>
-
-<br>
-
-<a href="assets/method.png"><img src="assets/method.png" width="100%" alt="Figure 2. Audio-visual features and initial diarization feed a dynamic prompt predictor, speaker-conditioned encoding, context aggregation, temporal and inter-speaker attention, and joint Keep/Add/Remove decoding."></a>
-
-**Keep reliable activity. Add missed speech. Remove false activity.**  
-<sub>Original manuscript Figure 2 · Click to view at full resolution</sub>
+[🎬 Project page](project-page/README.md) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [📊 Results](#results) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [中文](README.zh-CN.md)
 
 </div>
 
+<p align="center">
+<a href="project-page/assets/v2/keep-local.jpg"><img src="project-page/assets/v2/keep-local.jpg" width="258" alt="Keep preserves the overlapping activity of S2 and S3."></a>
+<a href="project-page/assets/v2/add-local.jpg"><img src="project-page/assets/v2/add-local.jpg" width="258" alt="Add recovers a missed utterance from S3."></a>
+<a href="project-page/assets/v2/remove-local.jpg"><img src="project-page/assets/v2/remove-local.jpg" width="258" alt="Remove suppresses the extra S2 activation while retaining S1."></a>
+</p>
+
+**Keep · Add · Remove.** In the middle example, the initial diarization misses 1.595 seconds of speech from S3. MM-DPE restores that utterance. Select a still for a closer look, or open the [local project page](project-page/README.md) to play the clips with audio.
+
 ## Abstract
 
-Audio-visual speaker diarization determines **who spoke when** by combining speech with complementary visual cues. Overlapping speech, changing speaker composition, and missing visual observations make reliable attribution difficult. We present **MM-DPE**, a Multimodal Dynamic Prompt Editor that refines an initial diarization through explicit conversational structure and identity-aligned evidence.
-
-Predicted overlap patterns and speaker-composition relations form continuous structural prompts. These prompts guide speaker encoding and the aggregation of audio, face, and lip evidence across neighboring windows. A unified editor models temporal continuity and interactions among candidate speakers to score **Keep, Add, and Remove**; a joint decoder then selects the refined active-speaker set. Paired experiments on AVA-AVD, AMI, and MSDWild evaluate the change from each matched MM Primary to its MM-DPE refinement.
+Audio-visual speaker diarization estimates who spoke when. During overlap, an initial system can identify one voice and miss a second, or continue assigning speech to someone who has stopped. MM-DPE refines this initial diarization using predicted overlap patterns and changes in speaker composition as a continuous structural prompt. The prompt guides the aggregation of speaker-aligned audio, face and lip evidence across neighboring windows. Temporal and inter-speaker attention score Keep, Add and Remove for each candidate. A joint decoder uses these scores to select the refined set of active speakers.
 
 ## Method
 
-1. **Describe the conversation.** Predict overlap and speaker-composition structure from multimodal observations.
-2. **Gather speaker evidence.** Condition speaker encoding and contextual aggregation on the dynamic prompt, preserving missing-modality masks.
-3. **Edit jointly.** Combine temporal and inter-speaker attention, score the three actions, and decode a consistent active-speaker set.
+[![Figure 2. Audio-visual front end, dynamic prompt, two attention axes and joint speaker activity decoding.](assets/method.png)](assets/method.png)
 
-The prompt is a continuous structural representation; the phrases in Figure 2 illustrate its meaning. Identity correction uses coordinated Remove and Add actions. [Architecture and inference details →](docs/METHOD.md)
+**Figure 2.** Temporal attention follows one candidate across windows. Inter-speaker attention compares candidates at the same instant. Together they allow the editor to retain both speakers during overlap or correct an identity by removing one candidate and adding another. [Architecture and decoding](docs/METHOD.md)
 
 ## Results
 
-**Our matched MM Primary → MM-DPE only.** Lower DER is better. DER reduction is MM Primary minus MM-DPE, calculated before rounding. All rows use a 0.25 s collar, include overlap, and score the full audio. Figures below are the authors' existing error-decomposition plots; table values retain four decimal places from the frozen records.
+Each row pairs our initial **MM Primary** with its **MM-DPE** refinement. The last column subtracts the edited DER from the initial DER. For example, the AVA-AVD reference-VAD pair gives **19.46 − 16.98 = 2.48** when displayed to two decimals. The table uses the full-precision scores before rounding.
 
-### With reference VAD
-
-<a href="assets/results-ref-vad.png"><img src="assets/results-ref-vad.png" width="100%" alt="Original error decomposition with reference VAD: AMI Primary 14.25 to MM-DPE 9.99; AVA-AVD 19.46 to 16.98. Stacks show missed speech, speaker confusion, and false alarm."></a>
-
-| Dataset | Test set | MM Primary ↓ | MM-DPE ↓ | DER reduction |
+| Dataset and split | Condition | MM Primary | MM-DPE | DER reduction |
 |:--|:--|--:|--:|--:|
-| AVA-AVD | 54 recordings | 19.4575 | **16.9793** | 2.4782 |
-| AMI SDM · Array01 | 16 meetings | 14.2527 | **9.9936** | 4.2591 |
+| AVA-AVD · Test54 | Reference VAD | 19.4575 | 16.9793 | **2.4782** |
+| AMI SDM · Test16 | Reference VAD | 14.2527 | 9.9936 | **4.2591** |
+| AVA-AVD · Test54 | Predicted VAD | 34.3591 | 32.6732 | **1.6860** |
+| AMI SDM · Test16 | Predicted VAD | 19.6330 | 15.8012 | **3.8317** |
+| MSDWild · Few490 | Official tracks | 10.9180 | 7.4250 | **3.4930** |
+| MSDWild · Few490 | Automatic tracks | 11.4199 | 8.8221 | **2.5979** |
+| MSDWild · Many177 | Official tracks | 25.3845 | 19.4230 | **5.9614** |
+| MSDWild · Many177 | Automatic tracks | 28.1772 | 21.9159 | **6.2613** |
 
-### Without reference VAD
+All rows use a 0.25 s collar, include overlapping speech and score the full audio. AVD and AMI retain annotation-assisted visual association in both VAD conditions. MSDWild uses predicted speech support with either official or automatic tracks. The Many177 pairs extend the Few490 cases shown in the second figure. [Protocol and component errors](docs/EVALUATION.md) · [Full precision](docs/results.json)
 
-<a href="assets/results-system-vad.png"><img src="assets/results-system-vad.png" width="100%" alt="Original error decomposition without reference VAD: AMI 19.63 to 15.80; AVA-AVD 34.36 to 32.67; MSDWild Few official boxes 10.92 to 7.42 and automatic boxes 11.42 to 8.82."></a>
+<p align="center">
+<a href="assets/results-ref-vad.pdf"><img src="assets/results-ref-vad.png" width="385" alt="With reference VAD"></a>
+<a href="assets/results-system-vad.pdf"><img src="assets/results-system-vad.png" width="385" alt="Without reference VAD"></a>
+</p>
 
-| Dataset | Evaluation condition | MM Primary ↓ | MM-DPE ↓ | DER reduction |
-|:--|:--|--:|--:|--:|
-| AVA-AVD · Test54 | Predicted temporal VAD | 34.3591 | **32.6732** | 1.6860 |
-| AMI SDM · Test16 | Predicted temporal VAD | 19.6330 | **15.8012** | 3.8317 |
-| MSDWild · Few490 | Official boxes/tracks | 10.9180 | **7.4250** | 3.4930 |
-| MSDWild · Few490 | Automatic boxes/tracks | 11.4199 | **8.8221** | 2.5979 |
-| MSDWild · Many177 | Official boxes/tracks | 25.3845 | **19.4230** | 5.9614 |
-| MSDWild · Many177 | Automatic boxes/tracks | 28.1772 | **21.9159** | 6.2613 |
-
-**Protocol notes.** AVA-AVD and AMI retain their documented annotation-assisted visual association; replacing temporal VAD does not remove that assistance. MSDWild official boxes denote visual geometry, not reference speech activity. Compare each pair within its own condition. Many177 results supplement the existing Few490 figure.
-
-These are archived measurements, not new evaluations performed by this code release. AVD retains its original MAP route; AMI uses its frozen unified Editor and calibrated risk decoder; MSDWild uses four separately matched configurations. [Full precision](docs/results.json) · [Protocols, component errors and selection history](docs/EVALUATION.md) · [Source hashes](docs/results_provenance.json)
+[With reference VAD · PDF](assets/results-ref-vad.pdf) &nbsp;·&nbsp; [Without reference VAD · PDF](assets/results-system-vad.pdf)
 
 ## Quick start
 
-The offline illustration runs with Python 3.10–3.12 and NumPy:
+Clone the private repository and run the project page locally to explore the three selected recordings and their timelines.
 
 ```bash
 git clone https://github.com/ShaoXiang23/MM-DPE.git
 cd MM-DPE
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+node project-page/preview.mjs 8768
+```
+
+Open `http://127.0.0.1:8768/`. To try the synthetic timeline, activate a Python 3.10–3.12 environment and run:
+
+```bash
 python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
 mm-dpe demo --output outputs/demo
 ```
 
-Open `outputs/demo/index.html` for the interactive timeline. It supports play, pause, and seeking and exports the two illustrative RTTMs. This example is synthetic and requires no checkpoint.
+Open `outputs/demo/index.html` to play or seek through the edits and inspect the two RTTMs. [Demo guide](docs/DEMO.md)
 
-<details>
-<summary><strong>Preview the Keep / Add / Remove illustration</strong></summary>
+### Neural inference
 
-<br>
-<img src="assets/actions.gif" width="100%" alt="Synthetic animation of initial and refined speaker timelines showing Keep, Add and Remove.">
-
-The animation illustrates action semantics. It does not report measured model predictions. [Demo guide →](docs/DEMO.md)
-
-</details>
-
-### Run neural inference
-
-Install the matched PyTorch environment using [INSTALL.md](docs/INSTALL.md), supply a checkpoint separately, and prepare the candidate-bound feature package described in [INPUT_SCHEMA.md](docs/INPUT_SCHEMA.md).
+The four included presets take **prepared MSDWild candidate features** and a matching checkpoint. Follow the [installation guide](docs/INSTALL.md) for PyTorch and the [input schema](docs/INPUT_SCHEMA.md) for the NPZ and metadata.
 
 ```bash
 mm-dpe validate-inputs --features /local/features/recording.npz \
   --metadata /local/features/recording.json
-
 mm-dpe infer --features /local/features/recording.npz \
-  --metadata /local/features/recording.json \
-  --scheme configs/GT_Few490.json --checkpoint-root /local/model_bundle \
-  --output outputs/recording.rttm --device cuda:0
+  --metadata /local/features/recording.json --scheme configs/GT_Few490.json \
+  --checkpoint-root /local/model_bundle --output outputs/recording.rttm --device cpu
 ```
 
-Use `--device cpu` if needed. The CLI verifies the selected Editor SHA256 and writes RTTM plus a provenance receipt. **The included presets implement the frozen MSDWild feature-to-RTTM route.** AVD/AMI results document their preserved research systems; raw-media frontends, registration and their dataset-specific inference runners remain external.
+The CLI verifies the Editor checksum and exports RTTM plus a provenance receipt. AVD and AMI use their documented external frontends and dataset-specific runners. [Release scope](docs/RELEASE_SCOPE.md)
 
-## Data and documentation
+## Working with your data
 
-| Start here | What it covers |
-|:--|:--|
-| [Installation](docs/INSTALL.md) | Pinned packages, CPU/CUDA environments, optional tools |
-| [Data preparation](docs/DATA_PREPARATION.md) | Splits, audio/video alignment, crops, masks, features and candidate evidence |
-| [Input schema](docs/INPUT_SCHEMA.md) | Tensor dimensions, timestamps and validation |
-| [Checkpoints](docs/CHECKPOINTS.md) | Matched configurations and SHA256 identifiers |
-| [Evaluation](docs/EVALUATION.md) | Dataset conditions, DER components and interpretation |
-| [Release scope](docs/RELEASE_SCOPE.md) | Included inference components and external dependencies |
+Start by freezing the recording list and split. Align the audio and visual tracks, keep validity masks for missing face or lip observations, and generate the matched Primary draft. Bind evidence to its predicted candidates, validate the package, then run the Editor and score the saved RTTM. [Data preparation](docs/DATA_PREPARATION.md) · [Checkpoint pairing](docs/CHECKPOINTS.md)
 
-The preparation sequence is **local media → synchronized observations → frozen features → Primary and candidate evidence → validated inputs → MM-DPE → independent scoring**. Follow the full guide before substituting a dataset, visual condition, or Primary.
-
-## Implementation
-
-The release includes the **1,215,299-parameter ConfidenceEditor**, SpeakingFace/MMRelation/ActivityPrimary component definitions, the MSDWild physical-view joint decoder, input validation, and RTTM export. Eight CPU checks and a synthetic forward comparison against all four frozen Editor checkpoints are recorded in [VALIDATION.json](docs/VALIDATION.json). These checks establish the stated component compatibility, not a new full-dataset reproduction.
-
-Training code, datasets, labels, feature caches and checkpoints are excluded from the inference package. The original manuscript structure figure is included with the owner's approval. The repository remains **Private**, with GitHub Pages disabled.
-
-## Private project page
-
-The refined academic page and real Keep/Add/Remove demonstrations are colocated in [project-page/](project-page/README.md): six GIFs, six audio-enabled clips, three full SD_demo recordings and display timelines. Run `node project-page/preview.mjs 8768` from the repository root, then open `http://127.0.0.1:8768/`. Large media are stored in lossless pieces and restored automatically with SHA256 verification.
-
-This presentation folder is a limited exception to the inference package's media exclusion. Original dataset/media terms apply; the MIT code license does not relicense the footage. The repository remains private and Pages stays disabled.
-
-## Citation and acknowledgements
-
-Publication metadata and BibTeX will be added when the manuscript is available. The included code uses the owner's [MIT License](LICENSE); external data and checkpoints retain their respective terms. See [upstream resources](THIRD_PARTY.md).
-
-The presentation follows our project page and the concise research layouts of [SuGaR](https://github.com/Anttwo/SuGaR), [Nerfies](https://github.com/google/nerfies), and [Segment Anything](https://github.com/facebookresearch/segment-anything). All method and result figures shown here are our own existing manuscript assets.
+The inference package includes the 1,215,299-parameter ConfidenceEditor, three Primary component definitions and the MSDWild joint decoder. Component checks are recorded in [Validation](docs/VALIDATION.json). The manuscript is in preparation. [Code license](LICENSE) · [Upstream resources](THIRD_PARTY.md)

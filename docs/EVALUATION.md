@@ -4,7 +4,7 @@
 
 ## Scope and scoring
 
-This page compares only each frozen MM Primary with its matched MM-DPE refinement. It adds no external-method ranking. All values are percentages, with a 0.25-second collar, overlap included, and full-audio UEM. Overall DER is aggregated by reference speaker time, not averaged over recording-level DERs.
+This page compares only each frozen MM Primary with its matched MM-DPE refinement. It adds no external-method ranking. Scores show 100 times the error-rate fraction. Each DER decrease is the MM Primary score minus the MM-DPE score, calculated before rounding. All rows use a 0.25-second collar, overlap included, and full-audio UEM. Overall DER is aggregated by reference speaker time, not averaged over recording-level DERs.
 
 AVD/AMI retain the original scorelib-based 10 ms evaluation implementation. MSDWild uses NIST md-eval-22 through its preserved scorelib wrapper. Sharing collar and overlap settings does not imply identical input assistance, candidate construction, or scoring implementation across datasets. Interpret improvements within each paired row.
 
@@ -31,15 +31,15 @@ The metrics were read from existing frozen results; this documentation update ra
 | MSDWild Many177 / automatic boxes | MM Primary | 28.1772 | 7.2573 | 12.5184 | 8.4015 |
 |  | MM-DPE | 21.9159 | 7.4786 | 10.2995 | 4.1379 |
 
-AMI Primary FA is 0.000012696196439614097% under Ref-VAD; the four-decimal table rounds it to 0.0000. The original manuscript figure uses a '<0.0001' label. Small display-rounding differences do not change the full-precision values in results.json.
+AMI Primary FA is 0.000012696196439614097 under Ref-VAD; the four-decimal table rounds it to 0.0000. The original manuscript figure uses a '<0.0001' label. Small display-rounding differences do not change the full-precision values in results.json.
 
-## Original author figures
+## Error decomposition
 
-![With Ref-VAD: AMI and AVD error decomposition](../assets/results-ref-vad.png)
+[![With reference VAD, AMI and AVA-AVD error decomposition](../assets/results-ref-vad.png)](../assets/results-ref-vad.pdf)
 
-![Without Ref-VAD: AMI, AVD and MSDWild Few error decomposition](../assets/results-system-vad.png)
+[![Without reference VAD, AMI, AVA-AVD and MSDWild Few error decomposition](../assets/results-system-vad.png)](../assets/results-system-vad.pdf)
 
-Both figures are unchanged copies of the author's existing 3600-pixel PNG previews rendered from the paper figures. These preserve the author's typography and margins without depending on browser fonts. The without-Ref-VAD chart uses the 2026-10-30 update with Auto Few DER 8.822067591396927%. The Many177 rows were frozen later and are included in the table, not inserted into the original Few figure. These charts contain only our own Primary and DPE systems. The separate literature-comparison timelines are intentionally outside this presentation.
+The brackets give the absolute DER decrease for each pair. For example, the AVA-AVD reference-VAD pair reads 19.46 → 16.98, **DER ↓ 2.48**. Bar segments show missed speech, speaker confusion and false alarm. The PDFs use the authors' existing figure layout and archived aggregates. Select a preview to open its vector PDF. The MSDWild Many177 pairs appear in the table above. [Figure provenance](figure_provenance.json)
 
 ## AVA-AVD: original frozen route
 
@@ -55,7 +55,7 @@ The system-VAD row is preserved from its own archived evaluation record, not reg
 
 ## AMI SDM: final unified Editor
 
-- Train134 / Dev18 / Test16, selected Array01 audio. This is the 9.993595192102763% single unified Editor, not the historical 9.9373% auxiliary-readout system.
+- Train134 / Dev18 / Test16, selected Array01 audio. This is the 9.993595192102763 single unified Editor, not the historical 9.9373 auxiliary-readout system.
 - Both temporal-VAD conditions retain annotation-assisted visual association and the original visual validity/veto masks. Dev/Test annotations participated in that declared upstream association, separately from weight training and checkpoint selection.
 - The Primary is the selected reliable-anchor SC route, with a 2–4 eigengap search and the matching audio fallback; it is not the older Primary checkpoint.
 - Four Train-fitted, fixed count-calibration values are part of the system: inverse temperature 0.19249656052661634 and count biases [0.0, 0.0, 0.09856913158812561, -0.7269395094949453] for counts 0–3. These are additional probability-calibration parameters, even though the neural Editor architecture is unchanged.
