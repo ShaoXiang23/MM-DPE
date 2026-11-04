@@ -1,4 +1,4 @@
-"""Frozen 1,215,299-parameter ConfidenceEditor architecture. Inference only."""
+"""ConfidenceEditor inference architecture."""
 import math
 import torch
 from torch import nn

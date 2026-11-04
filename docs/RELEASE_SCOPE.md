@@ -4,7 +4,7 @@
 
 | Component | Included now | Scope |
 |---|---|---|
-| ConfidenceEditor | Yes | Actual neural definition, checkpoint-compatible keys |
+| ConfidenceEditor | Yes | Speaker activity editing and action scores |
 | Primary neural components | Yes | SpeakingFace, MMRelation, ActivityPrimary |
 | Joint decoding | Yes | Adopted MSDWild capacity3 physical-view decoder |
 | Input validation and RTTM | Yes | One expanded feature package per recording |

@@ -36,6 +36,10 @@
     "author_plot_data": {
       "filename": "error_decomposition_data_20261030.json",
       "sha256": "e5cd06dc0c6f6d07749bc61f93db8ef2c65e7d95cf64f710af17602ba7b113c9"
+    },
+    "AVD_ref_validation": {
+      "filename": "selected_val_results.json",
+      "sha256": "35e4a06e5b224a4b56b8901350ec8e563c792fd5f626a93dd741fca1e97afe42"
     }
   },
   "AMI_primary_checkpoint_sha256": "677268ddf2b3e5426cf45befb5ef18ccf470554cf0ba405f55e05f744312f734",
@@ -44,5 +48,48 @@
     "Recording-level labels, hypotheses, media and features are excluded from these result extracts.",
     "AMI and AVD system-VAD rows replace temporal VAD only; annotation-assisted visual conditions remain.",
     "MSDWild original four result pairs are retained at full precision."
-  ]
+  ],
+  "development_splits": {
+    "AMI_Dev18_RefVAD": {
+      "split": "AMI SDM · Dev18",
+      "condition": "Reference VAD",
+      "primary_der": 9.619808676992083,
+      "dpe_der": 5.017476277087073,
+      "der_reduction": 4.60233239990501,
+      "source_ids": [
+        "AMI_primary_lock",
+        "AMI_ref_editor"
+      ]
+    },
+    "AMI_Dev18_SystemVAD": {
+      "split": "AMI SDM · Dev18",
+      "condition": "Predicted VAD",
+      "primary_der": 14.952339625157677,
+      "dpe_der": 10.701564672111303,
+      "der_reduction": 4.250774953046374,
+      "source_ids": [
+        "AMI_system_VAD"
+      ]
+    },
+    "AVD_Val54_RefVAD": {
+      "split": "AVA-AVD · Val54",
+      "condition": "Reference VAD",
+      "primary_der": 21.37063198413613,
+      "dpe_der": 18.996474669950743,
+      "der_reduction": 2.3741573141853856,
+      "source_ids": [
+        "AVD_ref_validation"
+      ]
+    },
+    "AVD_Val54_SystemVAD": {
+      "split": "AVA-AVD · Val54",
+      "condition": "Predicted VAD",
+      "primary_der": 42.138715880277275,
+      "dpe_der": 40.50821845355459,
+      "der_reduction": 1.630497426722684,
+      "source_ids": [
+        "AVD_system_VAD"
+      ]
+    }
+  }
 }

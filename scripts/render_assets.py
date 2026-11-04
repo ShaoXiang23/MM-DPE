@@ -42,7 +42,6 @@ def vectors(out):
     s+=box(911,115,485,273,'Unified ConfidenceEditor',[],fill='#f7f3fc')
     s+=box(937,171,432,77,'Temporal attention',['Same candidate across neighboring windows'],fill='#e8f1fa',stroke='#bdd6ea')
     s+=box(937,267,432,77,'Inter-speaker attention',['Different candidates at the same time'],fill='#eaf5e5',stroke='#c9ddbd')
-    s+=label(1152,373,'Two shared attention stages · 1.22M parameters',15,'#657085',400,'middle')
     s+=arrow(806,166,901,166)+arrow(806,315,901,315)
     s+=box(44,454,762,157,'Initial diarization → refined activity',[],fill='#fafbfc',stroke='#dce3ea')
     for j,col in enumerate([BLUE,GOLD,'#27b29d']):

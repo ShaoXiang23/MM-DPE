@@ -30,12 +30,21 @@
 
 每行比较同一条件下的 **MM Primary 初稿**和 **MM-DPE 编辑结果**。**DER 降低值 = 初稿 DER − 编辑后 DER**。例如，AVA-AVD 使用参考 VAD 时，按两位小数显示为 **19.46 − 16.98 = 2.48**。表格先用完整精度计算差值，再保留四位小数。
 
-| 数据集与划分 | 条件 | MM Primary | MM-DPE | DER 降低值 |
+### AMI 与 AVA-AVD
+
+| 测试集 | 条件 | MM Primary | MM-DPE | DER 降低值 |
 |:--|:--|--:|--:|--:|
-| AVA-AVD · Test54 | 参考 VAD | 19.4575 | 16.9793 | **2.4782** |
 | AMI SDM · Test16 | 参考 VAD | 14.2527 | 9.9936 | **4.2591** |
-| AVA-AVD · Test54 | 预测 VAD | 34.3591 | 32.6732 | **1.6860** |
 | AMI SDM · Test16 | 预测 VAD | 19.6330 | 15.8012 | **3.8317** |
+| AVA-AVD · Test54 | 参考 VAD | 19.4575 | 16.9793 | **2.4782** |
+| AVA-AVD · Test54 | 预测 VAD | 34.3591 | 32.6732 | **1.6860** |
+
+参考 VAD 下，AMI 的漏检从 **9.55** 降至 **4.35**，AVA-AVD 的说话人混淆从 **16.54** 降至 **14.22**。[开发集和验证集成绩](docs/EVALUATION.md#development-and-validation-splits)
+
+### MSDWild
+
+| 测试集 | 条件 | MM Primary | MM-DPE | DER 降低值 |
+|:--|:--|--:|--:|--:|
 | MSDWild · Few490 | 官方框／轨迹 | 10.9180 | 7.4250 | **3.4930** |
 | MSDWild · Few490 | 自动框／轨迹 | 11.4199 | 8.8221 | **2.5979** |
 | MSDWild · Many177 | 官方框／轨迹 | 25.3845 | 19.4230 | **5.9614** |
@@ -88,4 +97,4 @@ CLI 校验 Editor 哈希后输出 RTTM 和来源记录。AVD、AMI 各自沿用�
 
 先固定录制清单和数据划分，对齐音频与视觉轨迹，用 mask 记录缺失的面部或唇动观测。运行配套 Primary，按其预测身份绑定候选证据，校验特征包后执行编辑，将保存的 RTTM 交给独立评分程序。[数据准备步骤](docs/DATA_PREPARATION.md) · [权重配套关系](docs/CHECKPOINTS.md)
 
-推理包提供 1,215,299 参数的 ConfidenceEditor、三个 Primary 神经组件和 MSDWild 联合解码器。已有检查详见[验证记录](docs/VALIDATION.json)。论文准备中。[代码许可](LICENSE) · [相关资源](THIRD_PARTY.md)
+已有检查详见[验证记录](docs/VALIDATION.json)。论文准备中。[代码许可](LICENSE) · [相关资源](THIRD_PARTY.md)

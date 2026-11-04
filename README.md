@@ -30,12 +30,21 @@ Audio-visual speaker diarization estimates who spoke when. During overlap, an in
 
 Each row pairs our initial **MM Primary** with its **MM-DPE** refinement. The last column subtracts the edited DER from the initial DER. For example, the AVA-AVD reference-VAD pair gives **19.46 − 16.98 = 2.48** when displayed to two decimals. The table uses the full-precision scores before rounding.
 
-| Dataset and split | Condition | MM Primary | MM-DPE | DER reduction |
+### AMI and AVA-AVD
+
+| Test set | Condition | MM Primary | MM-DPE | DER reduction |
 |:--|:--|--:|--:|--:|
-| AVA-AVD · Test54 | Reference VAD | 19.4575 | 16.9793 | **2.4782** |
 | AMI SDM · Test16 | Reference VAD | 14.2527 | 9.9936 | **4.2591** |
-| AVA-AVD · Test54 | Predicted VAD | 34.3591 | 32.6732 | **1.6860** |
 | AMI SDM · Test16 | Predicted VAD | 19.6330 | 15.8012 | **3.8317** |
+| AVA-AVD · Test54 | Reference VAD | 19.4575 | 16.9793 | **2.4782** |
+| AVA-AVD · Test54 | Predicted VAD | 34.3591 | 32.6732 | **1.6860** |
+
+With reference VAD, missed speech on AMI falls from **9.55** to **4.35**. On AVA-AVD, speaker confusion falls from **16.54** to **14.22**. [Development and validation results](docs/EVALUATION.md#development-and-validation-splits)
+
+### MSDWild
+
+| Test set | Condition | MM Primary | MM-DPE | DER reduction |
+|:--|:--|--:|--:|--:|
 | MSDWild · Few490 | Official tracks | 10.9180 | 7.4250 | **3.4930** |
 | MSDWild · Few490 | Automatic tracks | 11.4199 | 8.8221 | **2.5979** |
 | MSDWild · Many177 | Official tracks | 25.3845 | 19.4230 | **5.9614** |
@@ -88,4 +97,4 @@ The CLI verifies the Editor checksum and exports RTTM plus a provenance receipt.
 
 Start by freezing the recording list and split. Align the audio and visual tracks, keep validity masks for missing face or lip observations, and generate the matched Primary draft. Bind evidence to its predicted candidates, validate the package, then run the Editor and score the saved RTTM. [Data preparation](docs/DATA_PREPARATION.md) · [Checkpoint pairing](docs/CHECKPOINTS.md)
 
-The inference package includes the 1,215,299-parameter ConfidenceEditor, three Primary component definitions and the MSDWild joint decoder. Component checks are recorded in [Validation](docs/VALIDATION.json). The manuscript is in preparation. [Code license](LICENSE) · [Upstream resources](THIRD_PARTY.md)
+Component checks are recorded in [Validation](docs/VALIDATION.json). The manuscript is in preparation. [Code license](LICENSE) · [Upstream resources](THIRD_PARTY.md)

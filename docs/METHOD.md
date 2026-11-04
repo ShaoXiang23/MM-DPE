@@ -20,7 +20,7 @@ The package exposes the three neural Primary components as Python classes in `mm
 
 ## One unified Editor
 
-`ConfidenceEditor` has 1,215,299 parameters, a 128-dimensional backbone, two temporal Transformer layers, and two candidate Transformer layers. Each Transformer uses four attention heads and a 512-dimensional feed-forward block. Three adjacent windows provide temporal context with a context prior of 0.25. The EvidenceReader combines 109-dimensional local evidence with seven 127-dimensional context slots and a prompt-conditioned query.
+`ConfidenceEditor` uses a 128-dimensional backbone with two temporal Transformer layers and two candidate Transformer layers. Each Transformer uses four attention heads and a 512-dimensional feed-forward block. Three adjacent windows provide temporal context with a context prior of 0.25. The EvidenceReader combines 109-dimensional local evidence with seven 127-dimensional context slots and a prompt-conditioned query.
 
 The state input explicitly includes the continuous Primary activity probability. Six checkpoint buffers normalize local, base-context and relation-context features; they are frozen inference state.
 

@@ -10,7 +10,7 @@ AVD/AMI retain the original scorelib-based 10 ms evaluation implementation. MSDW
 
 The metrics were read from existing frozen results; this documentation update ran no model, training job, or dataset scoring. The AVD/AMI dedicated runners are not included as CLI presets. The shipped neural inference presets are the four MSDWild configurations.
 
-## All reported pairs
+## Test-set pairs
 
 | Dataset / condition | System | DER ↓ | ES | MS | FA |
 |:--|:--|--:|--:|--:|--:|
@@ -32,6 +32,19 @@ The metrics were read from existing frozen results; this documentation update ra
 |  | MM-DPE | 21.9159 | 7.4786 | 10.2995 | 4.1379 |
 
 AMI Primary FA is 0.000012696196439614097 under Ref-VAD; the four-decimal table rounds it to 0.0000. The original manuscript figure uses a '<0.0001' label. Small display-rounding differences do not change the full-precision values in results.json.
+
+## Development and validation splits
+
+AMI Dev18 contains 18 meetings. AVA-AVD Val54 contains 54 recordings. These archived pairs use the same score convention as the test table. Each reduction is computed before rounding.
+
+| Development split | Condition | MM Primary | MM-DPE | DER reduction |
+|:--|:--|--:|--:|--:|
+| AMI SDM · Dev18 | Reference VAD | 9.6198 | 5.0175 | **4.6023** |
+| AMI SDM · Dev18 | Predicted VAD | 14.9523 | 10.7016 | **4.2508** |
+| AVA-AVD · Val54 | Reference VAD | 21.3706 | 18.9965 | **2.3742** |
+| AVA-AVD · Val54 | Predicted VAD | 42.1387 | 40.5082 | **1.6305** |
+
+[Full-precision development pairs and source hashes](results_provenance.json)
 
 ## Error decomposition
 
