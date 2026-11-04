@@ -36,13 +36,13 @@ The prompt is a continuous structural representation; the phrases in Figure 2 il
 
 ## Results
 
-**Our matched MM Primary → MM-DPE only.** DER is reported in percent; lower is better. All rows use a 0.25 s collar, include overlap, and score the full audio. Figures below are the authors' existing error-decomposition plots; table values retain four decimal places from the frozen records.
+**Our matched MM Primary → MM-DPE only.** Lower DER is better. DER reduction is MM Primary minus MM-DPE, calculated before rounding. All rows use a 0.25 s collar, include overlap, and score the full audio. Figures below are the authors' existing error-decomposition plots; table values retain four decimal places from the frozen records.
 
 ### With reference VAD
 
 <a href="assets/results-ref-vad.png"><img src="assets/results-ref-vad.png" width="100%" alt="Original error decomposition with reference VAD: AMI Primary 14.25 to MM-DPE 9.99; AVA-AVD 19.46 to 16.98. Stacks show missed speech, speaker confusion, and false alarm."></a>
 
-| Dataset | Test set | MM Primary ↓ | MM-DPE ↓ | Reduction (pp) |
+| Dataset | Test set | MM Primary ↓ | MM-DPE ↓ | DER reduction |
 |:--|:--|--:|--:|--:|
 | AVA-AVD | 54 recordings | 19.4575 | **16.9793** | 2.4782 |
 | AMI SDM · Array01 | 16 meetings | 14.2527 | **9.9936** | 4.2591 |
@@ -51,7 +51,7 @@ The prompt is a continuous structural representation; the phrases in Figure 2 il
 
 <a href="assets/results-system-vad.png"><img src="assets/results-system-vad.png" width="100%" alt="Original error decomposition without reference VAD: AMI 19.63 to 15.80; AVA-AVD 34.36 to 32.67; MSDWild Few official boxes 10.92 to 7.42 and automatic boxes 11.42 to 8.82."></a>
 
-| Dataset | Evaluation condition | MM Primary ↓ | MM-DPE ↓ | Reduction (pp) |
+| Dataset | Evaluation condition | MM Primary ↓ | MM-DPE ↓ | DER reduction |
 |:--|:--|--:|--:|--:|
 | AVA-AVD · Test54 | Predicted temporal VAD | 34.3591 | **32.6732** | 1.6860 |
 | AMI SDM · Test16 | Predicted temporal VAD | 19.6330 | **15.8012** | 3.8317 |

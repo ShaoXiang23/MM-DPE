@@ -35,13 +35,13 @@
 
 ## 结果
 
-**只做自身配套对比：MM Primary → MM-DPE。** DER 单位为 %，越低越好。所有行均为 0.25 秒 collar、计入重叠、完整音频 UEM。直接复用本地已完成的误差分解图；表格保留冻结记录的四位小数。
+**只做自身配套对比：MM Primary → MM-DPE。** DER 越低越好。降低值取 MM Primary 与 MM-DPE 的 DER 之差，按完整精度计算后保留四位小数。所有行均为 0.25 秒 collar、计入重叠、完整音频 UEM。直接复用本地已完成的误差分解图；表格保留冻结记录的四位小数。
 
 ### 使用 Ref-VAD
 
 <a href="assets/results-ref-vad.png"><img src="assets/results-ref-vad.png" width="100%" alt="AMI 与 AVA-AVD 使用 Ref-VAD 时的自身误差分解对比。"></a>
 
-| 数据集 | 测试集 | MM Primary ↓ | MM-DPE ↓ | 降低百分点 |
+| 数据集 | 测试集 | MM Primary ↓ | MM-DPE ↓ | DER 降低值 |
 |:--|:--|--:|--:|--:|
 | AVA-AVD | 54 段 | 19.4575 | **16.9793** | 2.4782 |
 | AMI SDM · Array01 | 16 场 | 14.2527 | **9.9936** | 4.2591 |
@@ -50,7 +50,7 @@
 
 <a href="assets/results-system-vad.png"><img src="assets/results-system-vad.png" width="100%" alt="无 Ref-VAD 条件下 AMI、AVA-AVD 与 MSDWild Few 的自身误差分解对比。"></a>
 
-| 数据集 | 评测条件 | MM Primary ↓ | MM-DPE ↓ | 降低百分点 |
+| 数据集 | 评测条件 | MM Primary ↓ | MM-DPE ↓ | DER 降低值 |
 |:--|:--|--:|--:|--:|
 | AVA-AVD · Test54 | 预测时间 VAD | 34.3591 | **32.6732** | 1.6860 |
 | AMI SDM · Test16 | 预测时间 VAD | 19.6330 | **15.8012** | 3.8317 |

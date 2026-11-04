@@ -19,8 +19,8 @@
     },
     {
       "path": "app-v2.js",
-      "bytes": 6242,
-      "sha256": "fc2331b52c354581c1e6009da74825a53f359392c86cc9f28dfda015e1175581"
+      "bytes": 6367,
+      "sha256": "f59e89b690bb5eb15267cb3e51f9189589708c129323a9f032627ca26b11217c"
     },
     {
       "path": "assets/favicon.svg",
@@ -139,8 +139,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 18166,
-      "sha256": "389da70ddf95f0e6139a4d9b3dc080318a0be20842988947e02f0b5aa0556f2d"
+      "bytes": 19162,
+      "sha256": "24bc07ea2e1e8f88b4e328abe52e309d2742162b3395fcc9698893a650da7720"
     },
     {
       "path": "media-parts/add-context.gif.000.part",

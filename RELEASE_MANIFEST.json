@@ -1,7 +1,7 @@
 {
   "passed": true,
   "file_count": 133,
-  "payload_bytes": 73368445,
+  "payload_bytes": 73369028,
   "training_code": false,
   "datasets": false,
   "checkpoints": false,
@@ -178,13 +178,13 @@
     },
     {
       "path": "project-page/app-v2.js",
-      "bytes": 6242,
-      "sha256": "fc2331b52c354581c1e6009da74825a53f359392c86cc9f28dfda015e1175581"
+      "bytes": 6367,
+      "sha256": "f59e89b690bb5eb15267cb3e51f9189589708c129323a9f032627ca26b11217c"
     },
     {
       "path": "project-page/ASSET_MANIFEST.json",
-      "bytes": 13416,
-      "sha256": "70804864b84d3232a1faa71686adc8b72bfbf100562e477a7a2f94cd54fac0cb"
+      "bytes": 13025,
+      "sha256": "9177bc0b418bbe02702f4e68b08a895c430e4c64ed50d605c407dc577af82207"
     },
     {
       "path": "project-page/assets/favicon.svg",
@@ -303,8 +303,8 @@
     },
     {
       "path": "project-page/index.html",
-      "bytes": 18166,
-      "sha256": "389da70ddf95f0e6139a4d9b3dc080318a0be20842988947e02f0b5aa0556f2d"
+      "bytes": 19162,
+      "sha256": "24bc07ea2e1e8f88b4e328abe52e309d2742162b3395fcc9698893a650da7720"
     },
     {
       "path": "project-page/media-parts/add-context.gif.000.part",
@@ -558,13 +558,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 9967,
-      "sha256": "cf8efc9dba209f8f9b07bfeab08778fc8c24ced4fb1a9017e48bef3adb9ac336"
+      "bytes": 9873,
+      "sha256": "12d67701779890eadfe4e680e588cbd51999c8c9564cf85cc2f78d2ac8f76f5c"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 8312,
-      "sha256": "f0b7da8fb86b76439c167ff9f670ecce00139a7946cac352d73432275dc8f542"
+      "bytes": 8259,
+      "sha256": "f7026791bdc710713f7a99136153655fb3005eb48480aea20d314573fbda3a84"
     },
     {
       "path": "requirements-inference.txt",
