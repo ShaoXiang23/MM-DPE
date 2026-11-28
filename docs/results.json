@@ -1,247 +1,217 @@
 {
-  "AVD_Test54_RefVAD": {
-    "dataset": "AVA-AVD",
-    "recordings": 54,
-    "split": "Test",
-    "temporal_support": "reference_VAD",
-    "visual_input": "annotation_assisted",
-    "metrics": {
-      "primary": {
-        "DER": 19.457534419012237,
-        "ES": 16.536295899413048,
-        "MS": 2.920714024042876,
-        "FA": 0.0005244955563122637
+  "overlap_included": true,
+  "metric": "DER",
+  "benchmarks": [
+    {
+      "benchmark": "AMI far-field · Test16",
+      "collar_seconds": 0.25,
+      "reference_vad": 6.23,
+      "predicted_vad": 11.14
+    },
+    {
+      "benchmark": "AVA-AVD · Test54",
+      "collar_seconds": 0.25,
+      "reference_vad": 15.97,
+      "predicted_vad": 30.23
+    },
+    {
+      "benchmark": "MSDWild · Few490",
+      "collar_seconds": 0.25,
+      "reference_vad": null,
+      "predicted_vad": 6.96
+    },
+    {
+      "benchmark": "MSDWild · Many177",
+      "collar_seconds": 0.25,
+      "reference_vad": null,
+      "predicted_vad": 19.27
+    },
+    {
+      "benchmark": "MSDWild · Few490",
+      "collar_seconds": 0.0,
+      "reference_vad": null,
+      "predicted_vad": 14.99
+    },
+    {
+      "benchmark": "MISP 2022 · Dev10",
+      "collar_seconds": 0.0,
+      "reference_vad": 7.05,
+      "predicted_vad": null
+    }
+  ],
+  "component_ablation": [
+    {
+      "variant": "MM Initial",
+      "avd_dev": {
+        "DER": 20.16,
+        "MS": 3.16,
+        "FA": 0.0,
+        "ES": 17.01
       },
-      "dpe": {
-        "DER": 16.979313088342803,
-        "ES": 14.223593262572157,
-        "MS": 2.616042624543487,
-        "FA": 0.1396772012271582
+      "avd_test": {
+        "DER": 18.05,
+        "MS": 2.92,
+        "FA": 0.0,
+        "ES": 15.13
+      },
+      "misp_dev": {
+        "DER": 21.8,
+        "MS": 20.14,
+        "FA": 0.0,
+        "ES": 1.66
       }
     },
-    "source_ids": [
-      "AVD_ref_result"
-    ],
-    "inference_preset_in_this_package": false,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 2.4782213306694345
-  },
-  "AMI_Test16_RefVAD": {
-    "dataset": "AMI SDM / Array01",
-    "recordings": 16,
-    "split": "Test",
-    "temporal_support": "reference_VAD",
-    "visual_input": "annotation_assisted",
-    "metrics": {
-      "primary": {
-        "DER": 14.252733194848865,
-        "ES": 4.707178310969125,
-        "MS": 9.545542187683301,
-        "FA": 1.2696196439614097e-05
+    {
+      "variant": "Basic Editor",
+      "avd_dev": {
+        "DER": 19.75,
+        "MS": 3.16,
+        "FA": 0.0,
+        "ES": 16.59
       },
-      "dpe": {
-        "DER": 9.993595192102763,
-        "ES": 4.776245619600625,
-        "MS": 4.345671045613033,
-        "FA": 0.8716785268891051
+      "avd_test": {
+        "DER": 18.21,
+        "MS": 2.92,
+        "FA": 0.0,
+        "ES": 15.29
+      },
+      "misp_dev": {
+        "DER": 18.11,
+        "MS": 13.36,
+        "FA": 3.05,
+        "ES": 1.7
       }
     },
-    "source_ids": [
-      "AMI_ref_primary",
-      "AMI_ref_editor"
-    ],
-    "inference_preset_in_this_package": false,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 4.259138002746102
-  },
-  "AVD_Test54_SystemVAD": {
-    "dataset": "AVA-AVD",
-    "recordings": 54,
-    "split": "Test",
-    "temporal_support": "predicted_temporal_VAD",
-    "visual_input": "annotation_assisted",
-    "metrics": {
-      "primary": {
-        "DER": 34.359139052648054,
-        "ES": 13.414962325080731,
-        "MS": 18.008776827947703,
-        "FA": 2.9353998996196196
+    {
+      "variant": "Conditioned encoding",
+      "avd_dev": {
+        "DER": 19.15,
+        "MS": 3.11,
+        "FA": 0.14,
+        "ES": 15.9
       },
-      "dpe": {
-        "DER": 32.6731884326943,
-        "ES": 11.720034761951641,
-        "MS": 17.79389503310777,
-        "FA": 3.1592586376348963
+      "avd_test": {
+        "DER": 17.03,
+        "MS": 2.79,
+        "FA": 0.05,
+        "ES": 14.18
+      },
+      "misp_dev": {
+        "DER": 9.29,
+        "MS": 5.22,
+        "FA": 2.24,
+        "ES": 1.82
       }
     },
-    "source_ids": [
-      "AVD_system_VAD"
-    ],
-    "inference_preset_in_this_package": false,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 1.6859506199537506
-  },
-  "AMI_Test16_SystemVAD": {
-    "dataset": "AMI SDM / Array01",
-    "recordings": 16,
-    "split": "Test",
-    "temporal_support": "predicted_temporal_VAD",
-    "visual_input": "annotation_assisted",
-    "metrics": {
-      "primary": {
-        "DER": 19.632970735605774,
-        "ES": 4.938100963878305,
-        "MS": 13.207252202832404,
-        "FA": 1.4876175688950637
+    {
+      "variant": "Context aggregation",
+      "avd_dev": {
+        "DER": 18.58,
+        "MS": 3.13,
+        "FA": 0.04,
+        "ES": 15.41
       },
-      "dpe": {
-        "DER": 15.80123748980284,
-        "ES": 5.161384738596318,
-        "MS": 8.246166891332916,
-        "FA": 2.3936858598736035
+      "avd_test": {
+        "DER": 16.48,
+        "MS": 2.77,
+        "FA": 0.07,
+        "ES": 13.63
+      },
+      "misp_dev": {
+        "DER": 7.51,
+        "MS": 3.99,
+        "FA": 2.43,
+        "ES": 1.09
       }
     },
-    "source_ids": [
-      "AMI_system_VAD"
-    ],
-    "inference_preset_in_this_package": false,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 3.8317332458029334
-  },
-  "GT_Few490": {
-    "metrics": {
-      "primary": {
-        "DER": 10.917994321121961,
-        "ES": 3.7913750537880544,
-        "MS": 4.718682115810745,
-        "FA": 2.407937151523162
+    {
+      "variant": "Both branches, prompt disabled",
+      "avd_dev": {
+        "DER": 18.32,
+        "MS": 3.08,
+        "FA": 0.07,
+        "ES": 15.17
       },
-      "dpe": {
-        "DER": 7.424993539324184,
-        "ES": 2.0669438019972395,
-        "MS": 3.8729149937979552,
-        "FA": 1.4851347435289894
+      "avd_test": {
+        "DER": 16.36,
+        "MS": 2.77,
+        "FA": 0.06,
+        "ES": 13.53
+      },
+      "misp_dev": {
+        "DER": 7.4,
+        "MS": 3.92,
+        "FA": 2.44,
+        "ES": 1.03
       }
     },
-    "recordings": 490,
-    "visual_input": "official_GT_bbox_tracks",
-    "dataset": "MSDWild",
-    "split": "Few490",
-    "temporal_support": "no_reference_VAD",
-    "inference_preset_in_this_package": true,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 3.493000781797777
-  },
-  "GT_Many177": {
-    "metrics": {
-      "primary": {
-        "DER": 25.384477736059097,
-        "ES": 6.326649734772544,
-        "MS": 11.841389315241537,
-        "FA": 7.216438686045019
+    {
+      "variant": "MM-DPE full",
+      "avd_dev": {
+        "DER": 18.17,
+        "MS": 3.1,
+        "FA": 0.05,
+        "ES": 15.02
       },
-      "dpe": {
-        "DER": 19.423036541893936,
-        "ES": 6.0165406773757555,
-        "MS": 10.353942831525986,
-        "FA": 3.0525530329921953
+      "avd_test": {
+        "DER": 15.97,
+        "MS": 2.69,
+        "FA": 0.04,
+        "ES": 13.24
+      },
+      "misp_dev": {
+        "DER": 7.05,
+        "MS": 3.62,
+        "FA": 2.49,
+        "ES": 0.93
+      }
+    }
+  ],
+  "feature_ablation": [
+    {
+      "variant": "Audio",
+      "avd_dev": {
+        "DER": 23.79,
+        "MS": 3.04,
+        "FA": 0.05,
+        "ES": 20.7
+      },
+      "misp_dev": {
+        "DER": 26.04,
+        "MS": 10.33,
+        "FA": 3.12,
+        "ES": 12.58
       }
     },
-    "recordings": 177,
-    "visual_input": "official_GT_bbox_tracks",
-    "dataset": "MSDWild",
-    "split": "Many177",
-    "temporal_support": "no_reference_VAD",
-    "inference_preset_in_this_package": true,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 5.961441194165161
-  },
-  "Auto_Few490": {
-    "metrics": {
-      "primary": {
-        "DER": 11.41992519260349,
-        "ES": 4.257223890876589,
-        "MS": 4.811552930601244,
-        "FA": 2.3511483711256567
+    {
+      "variant": "Audio + Lip",
+      "avd_dev": {
+        "DER": 21.02,
+        "MS": 3.12,
+        "FA": 0.02,
+        "ES": 17.88
       },
-      "dpe": {
-        "DER": 8.822067591396927,
-        "ES": 2.83958564514201,
-        "MS": 4.225854229640013,
-        "FA": 1.7566277166149034
+      "misp_dev": {
+        "DER": 17.51,
+        "MS": 9.54,
+        "FA": 2.24,
+        "ES": 5.73
       }
     },
-    "recordings": 490,
-    "visual_input": "S3FD_IoU_ArcFace",
-    "dataset": "MSDWild",
-    "split": "Few490",
-    "temporal_support": "no_reference_VAD",
-    "inference_preset_in_this_package": true,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 2.597857601206563
-  },
-  "Auto_Many177": {
-    "metrics": {
-      "primary": {
-        "DER": 28.177209103892835,
-        "ES": 7.257258133058689,
-        "MS": 12.518425517164374,
-        "FA": 8.401525453669771
+    {
+      "variant": "Audio + Lip + Face",
+      "avd_dev": {
+        "DER": 18.17,
+        "MS": 3.1,
+        "FA": 0.05,
+        "ES": 15.02
       },
-      "dpe": {
-        "DER": 21.91589756537361,
-        "ES": 7.4785622388763615,
-        "MS": 10.299478710976233,
-        "FA": 4.137856615521014
+      "misp_dev": {
+        "DER": 7.05,
+        "MS": 3.62,
+        "FA": 2.49,
+        "ES": 0.93
       }
-    },
-    "recordings": 177,
-    "visual_input": "S3FD_IoU_ArcFace",
-    "dataset": "MSDWild",
-    "split": "Many177",
-    "temporal_support": "no_reference_VAD",
-    "inference_preset_in_this_package": true,
-    "protocol": {
-      "collar_seconds": 0.25,
-      "overlap_included": true,
-      "uem": "full_audio",
-      "aggregation": "pooled_reference_speaker_time"
-    },
-    "DER_reduction_pp": 6.261311538519227
-  }
+    }
+  ]
 }

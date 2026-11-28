@@ -139,8 +139,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 19162,
-      "sha256": "24bc07ea2e1e8f88b4e328abe52e309d2742162b3395fcc9698893a650da7720"
+      "bytes": 15246,
+      "sha256": "d9bfcc5669e0ee38cf951360735aa5290607958b2d9e9ec5d9d0c0e1456a51d8"
     },
     {
       "path": "media-parts/add-context.gif.000.part",
@@ -379,8 +379,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3061,
-      "sha256": "42e73834903a14f8df14e1e2156e1ccbe22f40ea5239ba9ae4593fafe395e654"
+      "bytes": 428,
+      "sha256": "ee97561ed24615241915416bedeff366b23807e2bd012c08906058c06a399b77"
     },
     {
       "path": "style-v3.css",

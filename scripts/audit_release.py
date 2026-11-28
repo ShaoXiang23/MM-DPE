@@ -19,10 +19,10 @@ ASSETS={'overview.svg','data-pipeline.svg','actions.gif','actions.png',
         'results-ref-vad.pdf','results-system-vad.pdf'}
 APPROVED_AUTHOR_FIGURES={
     'method.png':'65f92b84692485db809b23e2887421b9e7e14720c3541ad966622f1a2de07f8b',
-    'results-ref-vad.png':'f8a2607c269ee334f3262c13e7263cd22ea58974e4d60f0c8f49e880713bd310',
-    'results-system-vad.png':'40d64063ddce9d9810982d1254847f0ebbc71e85bffe96a8fab396760a4b1de6',
-    'results-ref-vad.pdf':'7f6f9caeddb9de31b13e124db77f203117bf4d75afcf7fc27235e5eecc25abc6',
-    'results-system-vad.pdf':'1d2f3008b1b5032a625bd71922f2c5ee57400dc0dc4d2826b4ef3214c9958455',
+    'results-ref-vad.png':'dd1d959cc9078ede8e53a9d81cd0655eab887c97b310e30ed4dadc7b327f8945',
+    'results-system-vad.png':'347df37c746600e931f57cde4a6dcec0a9eb116f0c7c17c0a088349fbc945b78',
+    'results-ref-vad.pdf':'5d3c6a36e4435c2a817224d5474dd55cd2eea7cb3631d331e88c164b35dccf37',
+    'results-system-vad.pdf':'a0d210ec194b359a0296a99a25b70f9faa59e5dfba7a547850f8e0aaba768fcb',
 }
 EXCLUDED_DIRS={'.git','__pycache__','.pytest_cache','.venv','outputs','build','dist'}
 FORBIDDEN_EXT={'.pt','.pth','.onnx','.safetensors','.npz','.npy','.wav','.flac','.mp4','.mp3',

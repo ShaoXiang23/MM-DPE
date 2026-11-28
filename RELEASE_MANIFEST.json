@@ -1,7 +1,7 @@
 {
   "passed": true,
   "file_count": 135,
-  "payload_bytes": 72989668,
+  "payload_bytes": 72766803,
   "training_code": false,
   "datasets": false,
   "checkpoints": false,
@@ -48,23 +48,23 @@
     },
     {
       "path": "assets/results-ref-vad.pdf",
-      "bytes": 57709,
-      "sha256": "7f6f9caeddb9de31b13e124db77f203117bf4d75afcf7fc27235e5eecc25abc6"
+      "bytes": 59522,
+      "sha256": "5d3c6a36e4435c2a817224d5474dd55cd2eea7cb3631d331e88c164b35dccf37"
     },
     {
       "path": "assets/results-ref-vad.png",
-      "bytes": 162441,
-      "sha256": "f8a2607c269ee334f3262c13e7263cd22ea58974e4d60f0c8f49e880713bd310"
+      "bytes": 87852,
+      "sha256": "dd1d959cc9078ede8e53a9d81cd0655eab887c97b310e30ed4dadc7b327f8945"
     },
     {
       "path": "assets/results-system-vad.pdf",
-      "bytes": 63379,
-      "sha256": "1d2f3008b1b5032a625bd71922f2c5ee57400dc0dc4d2826b4ef3214c9958455"
+      "bytes": 59740,
+      "sha256": "a0d210ec194b359a0296a99a25b70f9faa59e5dfba7a547850f8e0aaba768fcb"
     },
     {
       "path": "assets/results-system-vad.png",
-      "bytes": 232748,
-      "sha256": "40d64063ddce9d9810982d1254847f0ebbc71e85bffe96a8fab396760a4b1de6"
+      "bytes": 114680,
+      "sha256": "347df37c746600e931f57cde4a6dcec0a9eb116f0c7c17c0a088349fbc945b78"
     },
     {
       "path": "CHANGELOG.md",
@@ -113,13 +113,13 @@
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 9314,
-      "sha256": "172fcc8d58b9d4f78defe48d1a06af062b030943d4080d0754a57433ba1a7a7c"
+      "bytes": 2141,
+      "sha256": "c4a9fb49eea5463486344e8f9d70c2a88f6ab91304f1edd5e3ef0a02594cba5a"
     },
     {
       "path": "docs/figure_provenance.json",
-      "bytes": 3487,
-      "sha256": "ba5465fb15c5b108c2163d20bd1797b4c0d7d4ff44b824b18549141034ceb140"
+      "bytes": 1435,
+      "sha256": "305233bcf95e801a8e35bbf3de6d9f147c0de8bd33dfce350737b751bd9947ec"
     },
     {
       "path": "docs/INPUT_SCHEMA.md",
@@ -143,13 +143,13 @@
     },
     {
       "path": "docs/results.json",
-      "bytes": 6538,
-      "sha256": "2c18deb176c4377253a6f3ca0b3ee307e9a913ae4a47ae09d4904f0eb38230bb"
+      "bytes": 4047,
+      "sha256": "81a92aa569cf4435828d55c11337b658a687ad38ebd035e630aa3e7249519ecc"
     },
     {
       "path": "docs/results_provenance.json",
-      "bytes": 3332,
-      "sha256": "e34074a37b6329d196614f503df33cb8d802b700a5ca6a6590a5c34c54c6343c"
+      "bytes": 260,
+      "sha256": "64d1d6ad5c8103acfd9eed5439790d3f38f254bcad2dce9e8ec559785433d826"
     },
     {
       "path": "docs/source_provenance.json",
@@ -193,8 +193,8 @@
     },
     {
       "path": "project-page/ASSET_MANIFEST.json",
-      "bytes": 13025,
-      "sha256": "9177bc0b418bbe02702f4e68b08a895c430e4c64ed50d605c407dc577af82207"
+      "bytes": 13024,
+      "sha256": "0ed4c4e07b5d52f1b50e46fe61b092e8f5b0faf19507091c4ca06a25b8fae404"
     },
     {
       "path": "project-page/assets/favicon.svg",
@@ -313,8 +313,8 @@
     },
     {
       "path": "project-page/index.html",
-      "bytes": 19162,
-      "sha256": "24bc07ea2e1e8f88b4e328abe52e309d2742162b3395fcc9698893a650da7720"
+      "bytes": 15246,
+      "sha256": "d9bfcc5669e0ee38cf951360735aa5290607958b2d9e9ec5d9d0c0e1456a51d8"
     },
     {
       "path": "project-page/media-parts/add-context.gif.000.part",
@@ -553,8 +553,8 @@
     },
     {
       "path": "project-page/README.md",
-      "bytes": 3061,
-      "sha256": "42e73834903a14f8df14e1e2156e1ccbe22f40ea5239ba9ae4593fafe395e654"
+      "bytes": 428,
+      "sha256": "ee97561ed24615241915416bedeff366b23807e2bd012c08906058c06a399b77"
     },
     {
       "path": "project-page/style-v3.css",
@@ -568,13 +568,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 6657,
-      "sha256": "2873db4a297c064f2cb0fd0818473845fe798b2fa509832d2c39edc33885c6a1"
+      "bytes": 3029,
+      "sha256": "9ecef45924e7a0809b0b46052beb31aad616d881497092ca163d2632c2df4a62"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 6163,
-      "sha256": "557302bdd8fbefe72f941bf923406efbbb04ce96ddac62ce49b01efd70812fb2"
+      "bytes": 2747,
+      "sha256": "e422b91e36b2fe7e65a51184a2636b6a4a1d37995ccca59fe2a569e851b23370"
     },
     {
       "path": "requirements-inference.txt",
@@ -594,7 +594,7 @@
     {
       "path": "scripts/audit_release.py",
       "bytes": 9314,
-      "sha256": "f55678e9cfd12e8d6d51b09ce145eed5a2a4b5b9311e40ff45b2c5ded9be9896"
+      "sha256": "977e4700705c7f66c670d8aad0b32c86b6dc7184920a85f6206757d90fb38ed5"
     },
     {
       "path": "scripts/render_assets.py",
