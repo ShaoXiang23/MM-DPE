@@ -66,10 +66,6 @@
         "official_face_boxes.csv": "3c9d79f2ccae95b491424dbd72648ee4acad66cc293ba4ff4bde0ffe1458ab49",
         "verified_operations.json": "0b0e3b2c08695dc0d9a42c41f39c0f03acafec8fa954a35b911e505b50b75209"
       },
-      "recording_DER": {
-        "primary": 5.208801729014665,
-        "dpe": 3.288318997403576
-      },
       "assets": {
         "local": {
           "stem": "keep-local",
@@ -197,10 +193,6 @@
         "timeline.json": "6d377f60775daedb9a31bb8397450bb0bea84dde7d296a2a4e7ab000965e01f3",
         "official_face_boxes.csv": "83cd9952f4a7452ec21ba04c59d4b809ab3d38c69b7a8d331b1f8489a73b11f6",
         "verified_operations.json": "200c5db576b4a7e67a2fb1c918d54e7bd7e8fecdf8a9a8cea24737f7fb16e770"
-      },
-      "recording_DER": {
-        "primary": 19.41935355227214,
-        "dpe": 8.725648541404956
       },
       "assets": {
         "local": {
@@ -332,10 +324,6 @@
         "timeline.json": "4f776c0f1766d68b84705778e587b71c011623a99cdce38a44a3ac1a70e93c87",
         "official_face_boxes.csv": "93dccdec1c6d7f8243edf4606bb660a51420a7de90fbc13c449c982edd626557",
         "verified_operations.json": "9c560629c76366c5117ab3e4b15d9a114fd5ba8fb5ad6467ab042b9d74148543"
-      },
-      "recording_DER": {
-        "primary": 9.684819155956383,
-        "dpe": 5.477170599880589
       },
       "assets": {
         "local": {

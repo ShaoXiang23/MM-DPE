@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const examples={keep:{sid:'01137',core:[65.402,66.791],primary:5.208801729014665,dpe:3.288318997403576,color:'#A56BB7'},add:{sid:'02731',core:[81.704,83.299],primary:19.41935355227214,dpe:8.725648541404956,color:'#229C73'},remove:{sid:'02036',core:[34.093,34.680],primary:9.684819155956383,dpe:5.477170599880589,color:'#FF0000'}};
+const examples={keep:{sid:'01137',core:[65.402,66.791],color:'#A56BB7'},add:{sid:'02731',core:[81.704,83.299],color:'#229C73'},remove:{sid:'02036',core:[34.093,34.680],color:'#FF0000'}};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let animate=!reduced;
 function syncAnimations(){document.querySelectorAll('.animated').forEach(im=>im.src=animate?im.dataset.gif:im.dataset.still);$('toggle-animations').textContent=animate?'Pause animations Ⅱ':'Play animations ▷';$('toggle-animations').setAttribute('aria-pressed',String(animate));}
 $('toggle-animations').addEventListener('click',()=>{animate=!animate;syncAnimations();});if(reduced)syncAnimations();
@@ -9,8 +9,7 @@ $('close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventLi
 const rv=$('recording-video'),canvas=$('recording-timeline'),ctx=canvas.getContext('2d'),overlay=$('face-overlay'),face=overlay.getContext('2d');let recordData=null;let selected='keep';let requestId=0;
 async function selectRecording(key,seekToCore=false){const ticket=++requestId;selected=key;rv.pause();recordData=null;$('recording-select').value=key;$('recording-info').textContent='Loading recording metadata…';
   try{const response=await fetch('assets/v2/'+key+'-recording.json');if(!response.ok)throw Error('metadata');const data=await response.json();if(ticket!==requestId)return;recordData=data;const e=examples[key];
-    const reduction = (e.primary - e.dpe).toFixed(4);
-    $('recording-info').textContent = `MSDWild ${e.sid} · Complete recording ${data.duration.toFixed(2)} s · Recording DER ${e.primary.toFixed(4)} → ${e.dpe.toFixed(4)} · DER reduction ${reduction}`;
+    $('recording-info').textContent = `MSDWild ${e.sid} · Complete recording ${data.duration.toFixed(2)} s`;
     $('recording-seek').max=String(data.duration);$('recording-seek').value='0';rv.poster='assets/v2/'+key+'-context.jpg';rv.src='assets/v2/'+key+'-recording.mp4';rv.load();rv.setAttribute('aria-label',`Complete MSDWild recording ${e.sid} with official face boxes`);
     if(seekToCore){const target=(e.core[0]+e.core[1])/2;rv.addEventListener('loadedmetadata',()=>{if(ticket===requestId)rv.currentTime=target;},{once:true});}
     draw();

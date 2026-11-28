@@ -39,9 +39,7 @@ Figure 2 colors are retained: theme #8463C6, Keep #A56BB7, Add #229C73,
 Remove #FF0000. Small text uses darker companion colors for readability.
 
 The selected real footage and reference display metadata are private research
-demonstration material, subject to the original dataset/media terms. The root
-MIT code license does not relicense that material. This is not a dataset or
-checkpoint distribution. See assets/v2/manifest.json for provenance and
+demonstration material, subject to the original dataset/media terms. The MIT license applies to the page scripts. See assets/v2/manifest.json for provenance and
 ASSET_MANIFEST.json for the explicit allowed file list and hashes.
 
 ## Large-media storage

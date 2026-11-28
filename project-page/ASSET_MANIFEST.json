@@ -19,8 +19,8 @@
     },
     {
       "path": "app-v2.js",
-      "bytes": 6367,
-      "sha256": "f59e89b690bb5eb15267cb3e51f9189589708c129323a9f032627ca26b11217c"
+      "bytes": 6074,
+      "sha256": "ac1f07f60d90268ed2718e6eb753680fa77f0f3e3c844e5aa06cda397f212381"
     },
     {
       "path": "assets/favicon.svg",
@@ -104,8 +104,8 @@
     },
     {
       "path": "assets/v2/manifest.json",
-      "bytes": 13522,
-      "sha256": "214146965253886c7e2b05814ffd005c8cd66a03aa9f6918c3b695b1a7d7bb25"
+      "bytes": 13195,
+      "sha256": "987520a8413c38cede684f46cc9cae2771284b63d1ce065bd571ad958cf96c34"
     },
     {
       "path": "assets/v2/remove-context.jpg",
@@ -149,8 +149,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 19097,
-      "sha256": "65062cc125161c493a4ee16d10714b0d761e475996519522c8174488276f1d0a"
+      "bytes": 18868,
+      "sha256": "b5529e6f376f0c24c8738b3cc796112119a3dea2b144e9f7a1a126ec0e88143d"
     },
     {
       "path": "media-parts/add-context.gif.000.part",
@@ -389,8 +389,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2435,
-      "sha256": "ebf1b0bad4d1970773dbedfd535893e0f4697113f86a38769c379af735454b9c"
+      "bytes": 2370,
+      "sha256": "3827dd8cc5d4aab111d41a8203ce0d375b896b42efe52a4fccd7aa3072c07ba4"
     },
     {
       "path": "style-v3.css",

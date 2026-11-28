@@ -1,6 +1,0 @@
-{
-  "scope": "Aggregate scores at the precision used in the project presentation",
-  "benchmark_results": "AMI, AVA-AVD, and MSDWild",
-  "ablation_results": "AVA-AVD feature and editor component comparisons with reference VAD",
-  "overlap_included": true
-}

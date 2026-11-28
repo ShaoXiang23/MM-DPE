@@ -24,7 +24,7 @@ Audio-visual speaker diarization estimates who spoke when. During overlap, an in
 
 [![Figure 2. Audio-visual front end, dynamic prompt, two attention axes and joint speaker activity decoding.](assets/method.png)](assets/method.png)
 
-**Figure 2.** Temporal attention follows one candidate across windows. Inter-speaker attention compares candidates at the same instant. Together they allow the editor to retain both speakers during overlap or correct an identity by removing one candidate and adding another. [Architecture and decoding](docs/METHOD.md)
+**Figure 2.** Temporal attention follows one candidate across windows. Inter-speaker attention compares candidates at the same instant. Together they allow the editor to retain both speakers during overlap or correct an identity by removing one candidate and adding another.
 
 ## Results
 
@@ -37,7 +37,7 @@ Audio-visual speaker diarization estimates who spoke when. During overlap, an in
 | AVA-AVD · Test54 | Reference VAD | 0.25 s | **15.97** |
 | AVA-AVD · Test54 | Predicted VAD | 0.25 s | **30.23** |
 
-AMI uses DOVER-Lap to fuse predictions from four far-field microphones. On AVA-AVD Test54 with reference VAD, MM-DPE lowers DER from 18.05 to 15.97, a reduction of 2.08. [AVA-AVD ablations](docs/EVALUATION.md#ablations)
+AMI uses DOVER-Lap to fuse predictions from four far-field microphones. On AVA-AVD Test54 with reference VAD, MM-DPE lowers DER from 18.05 to 15.97, a reduction of 2.08.
 
 ### MSDWild
 
@@ -47,7 +47,7 @@ AMI uses DOVER-Lap to fuse predictions from four far-field microphones. On AVA-A
 | MSDWild · Many177 | Predicted VAD | 0.25 s | **19.27** |
 | MSDWild · Few490 | Predicted VAD | 0 s | **14.99** |
 
-MSDWild uses automatically detected face tracks. All scores include overlapping speech. [Evaluation protocol](docs/EVALUATION.md) · [Result data](docs/results.json)
+MSDWild uses automatically detected face tracks. All scores include overlapping speech.
 
 <p align="center">
 <a href="assets/figure-5.png"><img src="assets/figure-5.png" alt="DER on AVA-AVD and MSDWild under the settings in the manuscript"></a><br>
@@ -75,4 +75,4 @@ The viewer includes wider-context clips, audio and the full-recording timelines.
 
 [Open the local preview](http://127.0.0.1:8768/) · [Project page guide](project-page/README.md)
 
-[Code license](LICENSE) · [Upstream resources](THIRD_PARTY.md)
+[Page script license](LICENSE) · [Media and design credits](THIRD_PARTY.md)

@@ -24,7 +24,7 @@
 
 [![Figure 2，音视频前端、动态提示、两个注意力方向及活动说话人联合解码。](assets/method.png)](assets/method.png)
 
-**Figure 2.** 时间注意力跟踪同一候选人在相邻窗口中的活动，说话人间注意力比较同一时刻的不同候选人。两者共同支持保留重叠语音，也能通过移除一个候选人并加入另一个来纠正身份。[网络结构与解码](docs/METHOD.md)
+**Figure 2.** 时间注意力跟踪同一候选人在相邻窗口中的活动，说话人间注意力比较同一时刻的不同候选人。两者共同支持保留重叠语音，也能通过移除一个候选人并加入另一个来纠正身份。
 
 ## 结果
 
@@ -37,7 +37,7 @@
 | AVA-AVD · Test54 | 参考 VAD | 0.25 s | **15.97** |
 | AVA-AVD · Test54 | 预测 VAD | 0.25 s | **30.23** |
 
-AMI 使用 DOVER-Lap 融合四路远场麦克风的预测。在 AVA-AVD Test54 的参考 VAD 条件下，MM-DPE 将 DER 从 18.05 降到 15.97，降低了 2.08。[AVA-AVD 消融结果](docs/EVALUATION.md#ablations)
+AMI 使用 DOVER-Lap 融合四路远场麦克风的预测。在 AVA-AVD Test54 的参考 VAD 条件下，MM-DPE 将 DER 从 18.05 降到 15.97，降低了 2.08。
 
 ### MSDWild
 
@@ -47,7 +47,7 @@ AMI 使用 DOVER-Lap 融合四路远场麦克风的预测。在 AVA-AVD Test54 �
 | MSDWild · Many177 | 预测 VAD | 0.25 s | **19.27** |
 | MSDWild · Few490 | 预测 VAD | 0 s | **14.99** |
 
-MSDWild 使用自动检测的人脸轨迹。所有成绩均计入重叠语音。[评测口径](docs/EVALUATION.md) · [结果数据](docs/results.json)
+MSDWild 使用自动检测的人脸轨迹。所有成绩均计入重叠语音。
 
 <p align="center">
 <a href="assets/figure-5.png"><img src="assets/figure-5.png" alt="论文评测设置下 AVA-AVD 与 MSDWild 的 DER"></a><br>
@@ -75,4 +75,4 @@ node project-page/preview.mjs 8768
 
 [打开本地预览](http://127.0.0.1:8768/) · [项目页说明](project-page/README.md)
 
-[代码许可](LICENSE) · [上游资源](THIRD_PARTY.md)
+[网页脚本许可](LICENSE) · [媒体与设计来源](THIRD_PARTY.md)
