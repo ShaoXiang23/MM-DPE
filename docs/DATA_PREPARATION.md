@@ -133,5 +133,5 @@ Both routes need their original external frontend and evidence builders. The sta
 
 The official MISP baseline uses its own WPE/FBANK/i-vector pipeline, official grayscale 96-pixel expanded Lip crops, Train filler pool, six-channel AVSD and fusion. Native small mouth crops cannot reconstruct the surrounding pixels required by that official crop. Do not treat the MSDWild preprocessing above as the official MISP input recipe.
 
-The current MISP integration preserves the official Primary's 100 Hz activity grid, absolute sample offsets and up to six candidates. It is outside the stable capacity-three CLI in this release. Its **13.358542633349108%** is an official-Primary reproduction result under ref-VAD, zero collar, overlap and full reference; it is not comparable to MSDWild's 0.25 s protocol and is not a DPE improvement.
+The current MISP integration preserves the official Primary's 100 Hz activity grid, absolute sample offsets and up to six candidates. It is outside the stable capacity-three CLI in this release.
 

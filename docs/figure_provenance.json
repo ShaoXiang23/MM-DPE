@@ -8,32 +8,16 @@
     "source_pdf_sha256": "a9153e9d9b23d3af879349a2743ca199fbb88ecaa71f944e350897ceb1794c7c",
     "render_width_pixels": 2600
   },
-  "results-ref-vad.png": {
-    "bytes": 87852,
-    "sha256": "dd1d959cc9078ede8e53a9d81cd0655eab887c97b310e30ed4dadc7b327f8945",
-    "description": "Project chart of MM-DPE benchmark scores",
-    "data": "docs/results.json",
-    "vad": "reference"
+  "figure-5.png": {
+    "description": "Manuscript Figure 5, rendered without content changes",
+    "bytes": 311219,
+    "sha256": "078d8243f85b7695f49da44ed44c9d15e7456d46d0c4213f72a3caf06e6b25c4",
+    "render_width_pixels": 2600
   },
-  "results-system-vad.png": {
-    "bytes": 114680,
-    "sha256": "347df37c746600e931f57cde4a6dcec0a9eb116f0c7c17c0a088349fbc945b78",
-    "description": "Project chart of MM-DPE benchmark scores",
-    "data": "docs/results.json",
-    "vad": "predicted"
-  },
-  "results-ref-vad.pdf": {
-    "bytes": 59522,
-    "sha256": "5d3c6a36e4435c2a817224d5474dd55cd2eea7cb3631d331e88c164b35dccf37",
-    "description": "Project chart of MM-DPE benchmark scores",
-    "data": "docs/results.json",
-    "vad": "reference"
-  },
-  "results-system-vad.pdf": {
-    "bytes": 59740,
-    "sha256": "a0d210ec194b359a0296a99a25b70f9faa59e5dfba7a547850f8e0aaba768fcb",
-    "description": "Project chart of MM-DPE benchmark scores",
-    "data": "docs/results.json",
-    "vad": "predicted"
+  "figure-6.png": {
+    "description": "Manuscript Figure 6, rendered without content changes",
+    "bytes": 663597,
+    "sha256": "468776748f7885448a116bc25ca5f4db574b3f50d522db7148d60aac05edd8bf",
+    "render_width_pixels": 2600
   }
 }

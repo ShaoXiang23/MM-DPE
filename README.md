@@ -19,20 +19,24 @@ MM-DPE uses changes in speech overlap and speaker composition to guide edits to 
 | MSDWild · Few490 | 0.25 s | — | 6.96 |
 | MSDWild · Many177 | 0.25 s | — | 19.27 |
 | MSDWild · Few490 | 0 s | — | 14.99 |
-| MISP 2022 · Dev10 | 0 s | 7.05 | — |
 
-AMI uses far-field predictions fused across four microphones with DOVER-Lap. MSDWild uses automatically detected face tracks. MISP 2022 follows the official reference-VAD protocol on Dev10. All scores include overlapping speech.
+AMI uses far-field predictions fused across four microphones with DOVER-Lap. MSDWild uses automatically detected face tracks. All DER scores include overlapping speech.
 
 <p align="center">
-<a href="assets/results-ref-vad.pdf"><img src="assets/results-ref-vad.png" width="385" alt="DER with reference VAD"></a>
-<a href="assets/results-system-vad.pdf"><img src="assets/results-system-vad.png" width="385" alt="DER with predicted VAD"></a>
+<a href="assets/figure-5.png"><img src="assets/figure-5.png" alt="DER on AVA-AVD and MSDWild"></a><br>
+<sub>Figure 5. DER on AVA-AVD and MSDWild.</sub>
 </p>
 
-[Feature and component ablations](docs/EVALUATION.md#ablations) · [Reference VAD figure (PDF)](assets/results-ref-vad.pdf) · [Predicted VAD figure (PDF)](assets/results-system-vad.pdf)
+[Feature and component ablations](docs/EVALUATION.md#ablations)
 
 ## Qualitative evaluation
 
 In the qualitative analysis, MM-DPE restores missed or shortened overlap in MSDWild and AMI. It also adjusts speaker boundaries in AVA-AVD, including cases where both speakers’ boundaries need to move to recover a short overlap. The examples show how edits respond when the active speakers change, including changes that preserve the speaker count.
+
+<p align="center">
+<a href="assets/figure-6.png"><img src="assets/figure-6.png" alt="Initial, refined and reference speaker timelines for six clips from MSDWild, AMI and AVA-AVD"></a><br>
+<sub>Figure 6. Speaker timelines before and after editing, alongside reference activity.</sub>
+</p>
 
 The three existing MSDWild examples illustrate **Keep, Add and Remove**. Select a thumbnail to inspect the speaker timelines. The [project page](project-page/README.md) includes clips with audio and the full recordings.
 

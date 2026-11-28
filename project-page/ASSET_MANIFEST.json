@@ -28,6 +28,16 @@
       "sha256": "7bb14723b10e47ea38ca20cb5c775b460c936617d41a61f3153528c147e61606"
     },
     {
+      "path": "assets/figure-5.png",
+      "bytes": 311219,
+      "sha256": "078d8243f85b7695f49da44ed44c9d15e7456d46d0c4213f72a3caf06e6b25c4"
+    },
+    {
+      "path": "assets/figure-6.png",
+      "bytes": 663597,
+      "sha256": "468776748f7885448a116bc25ca5f4db574b3f50d522db7148d60aac05edd8bf"
+    },
+    {
       "path": "assets/method.png",
       "bytes": 539853,
       "sha256": "65f92b84692485db809b23e2887421b9e7e14720c3541ad966622f1a2de07f8b"
@@ -139,8 +149,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 15246,
-      "sha256": "d9bfcc5669e0ee38cf951360735aa5290607958b2d9e9ec5d9d0c0e1456a51d8"
+      "bytes": 15599,
+      "sha256": "5d529db0f3d8231b3a30c293b8878112bc35e21938cc52ae78cde83afdba0957"
     },
     {
       "path": "media-parts/add-context.gif.000.part",
@@ -384,8 +394,8 @@
     },
     {
       "path": "style-v3.css",
-      "bytes": 17916,
-      "sha256": "6da7fdb95d8f235c1dc330a7a089d90e627ee7b853b4224a42d5ae479b012db3"
+      "bytes": 18048,
+      "sha256": "4801440a459871c66e726f2a4c6f34a17a604b46cb2f88caaa1bd6c0c4930b89"
     }
   ]
 }

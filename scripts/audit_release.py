@@ -13,16 +13,13 @@ ALLOWED_ROOT={'README.md','README.zh-CN.md','LICENSE','THIRD_PARTY.md','CHANGELO
               'pyproject.toml','requirements.txt','requirements-inference.txt','requirements-visuals.txt',
               '.gitignore','.gitattributes','RELEASE_MANIFEST.json'}
 ALLOWED_DIRS={'src','tests','docs','configs','scripts','examples','assets'}
-ALLOWED_EXT={'.py','.md','.json','.svg','.gif','.png','.pdf'}
+ALLOWED_EXT={'.py','.md','.json','.svg','.gif','.png'}
 ASSETS={'overview.svg','data-pipeline.svg','actions.gif','actions.png',
-        'method.png','results-ref-vad.png','results-system-vad.png',
-        'results-ref-vad.pdf','results-system-vad.pdf'}
+        'method.png','figure-5.png','figure-6.png'}
 APPROVED_AUTHOR_FIGURES={
     'method.png':'65f92b84692485db809b23e2887421b9e7e14720c3541ad966622f1a2de07f8b',
-    'results-ref-vad.png':'dd1d959cc9078ede8e53a9d81cd0655eab887c97b310e30ed4dadc7b327f8945',
-    'results-system-vad.png':'347df37c746600e931f57cde4a6dcec0a9eb116f0c7c17c0a088349fbc945b78',
-    'results-ref-vad.pdf':'5d3c6a36e4435c2a817224d5474dd55cd2eea7cb3631d331e88c164b35dccf37',
-    'results-system-vad.pdf':'a0d210ec194b359a0296a99a25b70f9faa59e5dfba7a547850f8e0aaba768fcb',
+    'figure-5.png':'078d8243f85b7695f49da44ed44c9d15e7456d46d0c4213f72a3caf06e6b25c4',
+    'figure-6.png':'468776748f7885448a116bc25ca5f4db574b3f50d522db7148d60aac05edd8bf',
 }
 EXCLUDED_DIRS={'.git','__pycache__','.pytest_cache','.venv','outputs','build','dist'}
 FORBIDDEN_EXT={'.pt','.pth','.onnx','.safetensors','.npz','.npy','.wav','.flac','.mp4','.mp3',
@@ -85,13 +82,11 @@ def audit(check_git=False):
             issues.append(name+': unapproved file type or directory')
         if path.suffix in FORBIDDEN_EXT and not (is_page and path.suffix=='.mp4'):issues.append(name+': excluded data/weight extension')
         if rel.parts[0]=='assets' and (len(rel.parts)!=2 or path.name not in ASSETS):issues.append(name+': unapproved asset')
-        if path.suffix=='.pdf' and name not in {'assets/results-ref-vad.pdf','assets/results-system-vad.pdf'}:
-            issues.append(name+': unapproved PDF')
         if not is_page and path.stat().st_size>2*1024*1024:issues.append(name+': unexpected large file')
         if rel.parts[0]=='assets' and path.name in APPROVED_AUTHOR_FIGURES:
             if hashlib.sha256(data).hexdigest()!=APPROVED_AUTHOR_FIGURES[path.name]:
                 issues.append(name+': approved manuscript figure bytes changed')
-        if path.suffix not in {'.gif','.png','.jpg','.mp4','.part','.pdf'}:
+        if path.suffix not in {'.gif','.png','.jpg','.mp4','.part'}:
             text=data.decode('utf-8')
             # Do not match the scanner's own detection patterns.
             if path.name!='audit_release.py':

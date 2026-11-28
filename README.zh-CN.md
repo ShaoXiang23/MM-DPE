@@ -19,20 +19,24 @@ MM-DPE 根据语音重叠和说话人组成的变化，结合音频、人脸与�
 | MSDWild · Few490 | 0.25 s | — | 6.96 |
 | MSDWild · Many177 | 0.25 s | — | 19.27 |
 | MSDWild · Few490 | 0 s | — | 14.99 |
-| MISP 2022 · Dev10 | 0 s | 7.05 | — |
 
-AMI 使用四路远场麦克风并通过 DOVER-Lap 融合预测。MSDWild 使用自动检测的人脸轨迹。MISP 2022 在 Dev10 上采用官方参考 VAD 口径。所有成绩均计入重叠语音。
+AMI 使用四路远场麦克风并通过 DOVER-Lap 融合预测。MSDWild 使用自动检测的人脸轨迹。所有 DER 均计入重叠语音。
 
 <p align="center">
-<a href="assets/results-ref-vad.pdf"><img src="assets/results-ref-vad.png" width="385" alt="DER with reference VAD"></a>
-<a href="assets/results-system-vad.pdf"><img src="assets/results-system-vad.png" width="385" alt="DER with predicted VAD"></a>
+<a href="assets/figure-5.png"><img src="assets/figure-5.png" alt="AVA-AVD 和 MSDWild 上的 DER"></a><br>
+<sub>图 5. AVA-AVD 和 MSDWild 上的 DER。</sub>
 </p>
 
-[特征与模块消融](docs/EVALUATION.md#ablations) · [参考 VAD 图（PDF）](assets/results-ref-vad.pdf) · [预测 VAD 图（PDF）](assets/results-system-vad.pdf)
+[特征与模块消融](docs/EVALUATION.md#ablations)
 
 ## 定性评估与例子
 
 定性分析展示了 MM-DPE 如何在 MSDWild 和 AMI 上补回漏掉或过早结束的重叠语音。在 AVA-AVD 短重叠片段中，联合调整两位说话人的起止边界可以恢复重叠。这些案例也说明，即使人数相同，说话人组成的变化仍可能需要不同的编辑。
+
+<p align="center">
+<a href="assets/figure-6.png"><img src="assets/figure-6.png" alt="MSDWild、AMI 和 AVA-AVD 六个片段的初始、编辑后和参考说话人时间轴"></a><br>
+<sub>图 6. 编辑前后与参考标注的说话人活动时间轴。</sub>
+</p>
 
 下方三个 MSDWild 实例对应 **Keep、Add、Remove**。点击缩略图可查看时间轴细节。带声音的片段和完整录制预览见[项目页](project-page/README.md)。
 
