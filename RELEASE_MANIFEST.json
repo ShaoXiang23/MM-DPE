@@ -1,7 +1,7 @@
 {
   "passed": true,
   "file_count": 135,
-  "payload_bytes": 74392849,
+  "payload_bytes": 74401621,
   "training_code": false,
   "datasets": false,
   "checkpoints": false,
@@ -103,8 +103,8 @@
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 1968,
-      "sha256": "c39155720f3decf053063c70b344b4b2913fb40fc9c547b9376f700d4e0ed024"
+      "bytes": 1952,
+      "sha256": "34030b2e36766073d76a712b033248314b106e9b1953aef17c1748e535812a4b"
     },
     {
       "path": "docs/figure_provenance.json",
@@ -183,8 +183,8 @@
     },
     {
       "path": "project-page/ASSET_MANIFEST.json",
-      "bytes": 13336,
-      "sha256": "6e13b59404f55fd87fc0bf0a7b472c56315eee31eb8c9e61b7b60dcbcd594f1e"
+      "bytes": 13337,
+      "sha256": "c733845739e873c41003a5ea0da7cea807a052eb65e668c51c3fb9dbe85641e5"
     },
     {
       "path": "project-page/assets/favicon.svg",
@@ -313,8 +313,8 @@
     },
     {
       "path": "project-page/index.html",
-      "bytes": 15599,
-      "sha256": "5d529db0f3d8231b3a30c293b8878112bc35e21938cc52ae78cde83afdba0957"
+      "bytes": 19097,
+      "sha256": "65062cc125161c493a4ee16d10714b0d761e475996519522c8174488276f1d0a"
     },
     {
       "path": "project-page/media-parts/add-context.gif.000.part",
@@ -553,13 +553,13 @@
     },
     {
       "path": "project-page/README.md",
-      "bytes": 428,
-      "sha256": "ee97561ed24615241915416bedeff366b23807e2bd012c08906058c06a399b77"
+      "bytes": 2435,
+      "sha256": "ebf1b0bad4d1970773dbedfd535893e0f4697113f86a38769c379af735454b9c"
     },
     {
       "path": "project-page/style-v3.css",
-      "bytes": 18048,
-      "sha256": "4801440a459871c66e726f2a4c6f34a17a604b46cb2f88caaa1bd6c0c4930b89"
+      "bytes": 17995,
+      "sha256": "bc9bd8269079a69d810a7d561f0786ec94170a3316bc88e3c98720e9a0d540d0"
     },
     {
       "path": "pyproject.toml",
@@ -568,13 +568,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 2997,
-      "sha256": "f6d76b93d7d6ea10a09a50ff2773c0508122af3934dacc6ed7b5f45fd384e390"
+      "bytes": 4701,
+      "sha256": "517e621b97ba4e419e8a36427cb781fa27cafcdc05bb02e8abb984af3b58b2c6"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 2707,
-      "sha256": "6cf341e22bcbb93cfc949f65d71654098a7b4852d02dd4931c823bb1e1e8a713"
+      "bytes": 4338,
+      "sha256": "3d3427e9eb09ca5b1642af16b653c115780fdc09a27aaa429b4f3a56296b7567"
     },
     {
       "path": "requirements-inference.txt",

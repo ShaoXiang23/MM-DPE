@@ -128,9 +128,8 @@ strong { font-weight: 600; }
 .seek-row input { flex: 1; min-width: 0; accent-color: var(--purple); }
 .seek-row output { min-width: 80px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 .recording-section .small-note { text-align: center; margin: 18px 0 0; }
-.results-summary { max-width: 900px; margin-inline: auto; }
-#results > .method-figure { margin-top: 28px; }
-#qualitative > .method-figure { margin-bottom: 32px; }
+#results { max-width: 900px; }
+#results > .method-figure, #qualitative > .method-figure { margin-top: 28px; }
 .table-wrap { overflow-x: auto; margin-top: 27px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 th, td { padding: 15px 18px; text-align: right; white-space: nowrap; }

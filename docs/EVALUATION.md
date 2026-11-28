@@ -1,6 +1,6 @@
 # MM-DPE evaluation
 
-[Back to results](../README.md#quantitative-evaluation)
+[Back to results](../README.md#results)
 
 ## Benchmark results
 
